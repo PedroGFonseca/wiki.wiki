@@ -90,3 +90,32 @@ Then keep going in this `get children`, `something = the bit we want` pattern un
 Time to get some text!  
 `p.get_text()` 
 
+### Finding all instances of a particular tag:  
+`soup.find_all('p')`
+
+### Just getting the first instance that is found:  
+`soup.find('p')`
+
+### More advanced searching: 
+Just by class: 
+`soup.find_all(class_="outer-text")`  
+
+By class and tag type: 
+`soup.find_all('p', class_='outer-text')`
+
+By id: 
+`soup.find_all(id="first")`
+
+### Using CSS selectors 
+
+Examples of CSS selectors: 
+
+    p a — finds all a tags inside of a p tag.
+    body p a — finds all a tags inside of a p tag inside of a body tag.
+    html body — finds all body tags inside of an html tag.
+    p.outer-text — finds all p tags with a class of outer-text.
+    p#first — finds all p tags with an id of first.
+    body p.outer-text — finds any p tags with a class of outer-text inside of a body tag.
+
+Using them requires the `select` command:   
+`soup.select("div p")`
