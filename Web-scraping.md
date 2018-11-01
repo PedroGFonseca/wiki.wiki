@@ -53,6 +53,17 @@ page.content
 b'<!DOCTYPE html>\n<html>\n    <head>\n        <title>A simple example page</title>\n [...]
 ```
 
+Creates a default context where it does not verify ssl certificates
+```
+def get_ctx():    
+    ctx = ssl.create_default_context()
+    ctx.check_hostname = False
+    ctx.verify_mode = ssl.CERT_NONE
+    return ctx
+
+request.urlopen(url_, context=get_ctx()).
+```
+
 ## Beautiful Soup
 
 ### Starting: 
