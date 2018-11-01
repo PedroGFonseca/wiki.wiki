@@ -55,6 +55,7 @@ b'<!DOCTYPE html>\n<html>\n    <head>\n        <title>A simple example page</tit
 
 ## Beautiful Soup
 
+### Starting: 
 ```
 from bs4 import BeautifulSoup
 soup = BeautifulSoup(page.content, 'html.parser')
@@ -71,6 +72,7 @@ Inspect the first level objects:
 Outputs:   
 `[bs4.element.Doctype, bs4.element.NavigableString, bs4.element.Tag]`  
 
+### Getting children iteratively 
 We're generally only interested in the Tag element, which in turn contains more tags.
 
 Call the Tag element "html", as an object:  
@@ -84,6 +86,7 @@ You'll generally want to go for the `body` tag at this point:
 
 Then keep going in this `get children`, `something = the bit we want` pattern until you've isolated it. Let's call out isolated piece `p`
 
-Time to get some text! 
+### Getting text: 
+Time to get some text!  
 `p.get_text()` 
 
