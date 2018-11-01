@@ -106,8 +106,8 @@ By class and tag type:
 By id: 
 `soup.find_all(id="first")`
 
-Getting all links: 
-`links = [get_link(tag) for tag in teatro_e_d.find_all('a', href=True)]`
+Getting all links:  
+`links = [get_link(tag) for tag in soup.find_all('a', href=True)]`
 
 ### Using CSS selectors 
 
