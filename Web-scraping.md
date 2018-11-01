@@ -1,6 +1,6 @@
 # Web Scraping 
 
-### Beautiful soup super basics 
+## Beautiful soup super basics 
 ```
 from urllib import request, parse, error
 from bs4 import BeautifulSoup
@@ -18,23 +18,21 @@ fhand_ = request.urlopen(url_, context=ctx).read()
 soup = BeautifulSoup(fhand_)
 ```
 
-### Web super basics 
-```
+## Web super basics 
+### tags: 
+- \<html>: wraps the whole thing 
+- \<head>: data about the title etc, which isn't useful for we scraping 
+- \<body>: where the juice is! 
+- \<p>: paragraph
+- \<a>: links. The href property determines where the link goes 
+- \<div>: division of the page 
+- \<b>: bold 
+- \<i>: italic 
+- \<table>: eh... table.
+- \<form>: input form
 
-# tags: 
-<html>: wraps the whole thing 
-<head>: data about the title etc, which isn't useful for we scraping 
-<body>: where the juice is! 
-<p>: paragraph
-<a>: links. The href property determines where the link goes 
-<div>: division of the page 
-<b>: bold 
-<i>: italic 
-<table>: eh... table.
-<form>: input form
-
-# properties:
+### properties:
 Properties are optional, and don't change how things get rendered. They are however useful in web scraping.
 - class: can be shared between elements 
 - id: unique 
-```
+
