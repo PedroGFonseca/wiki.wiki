@@ -119,3 +119,13 @@ Examples of CSS selectors:
 
 Using them requires the `select` command:   
 `soup.select("div p")`
+
+# Exploring page structure with Chrome DevTools
+Go to 
+> View -> Developer -> Developer Tools -> [Element panel] 
+
+Right click, then hit Inspect 
+
+
+References: 
+- [Python Web Scraping from DataQuest](https://www.dataquest.io/blog/web-scraping-tutorial-python/)
