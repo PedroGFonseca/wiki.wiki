@@ -181,3 +181,7 @@ driver.find_elements_by_xpath('//div[@title=buyer name]')
 driver.close()
 
 ```
+
+### Finding and clicking a button 
+
+driver.find_element_by_css_selector(css_selector).click()
