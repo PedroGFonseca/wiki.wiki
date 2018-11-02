@@ -52,6 +52,14 @@ mysql -u root -p tempdb
 # Create the table 
 CREATE TABLE <table_name> <col names and types> 
 
+# this is an example of creating a table: 
+
+CREATE TABLE my_awesome_table (
+    clientname VARCHAR(255),
+    clienturl VARCHAR(255),
+    numberofvisits INT(64),
+    date DATE);
+
 # test that it works 
 DESCRIBE <table_name>
 ```
