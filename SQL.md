@@ -37,8 +37,8 @@ tables = {table: pd.read_sql_query(
          'SELECT * from ' + table, engine) 
          for table  in engine.table_names()}
 
-# tables is now a dictionary that you can 
-# turn into a pandas dataframe! Do whatever you want :) 
+# tables is now a dictionary that you turn into a pandas DataFrame! 
+# Note that you may need to select a particular key of the dict (they are tables)
 ```
 
 ### common errors 
