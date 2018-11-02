@@ -56,7 +56,8 @@ CREATE TABLE <table_name> <col names and types>
 DESCRIBE <table_name>
 ```
 
-This is an example of creating a table: 
+This is an example of creating a table. 
+You will generally have to open the file to see what the dtypes probably are. 
 
 ```
 CREATE TABLE my_awesome_table (
