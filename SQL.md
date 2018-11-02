@@ -10,6 +10,7 @@ sudo apt-get install libmysqlclient-dev
 ```
 
 ### setting up database 
+(here we're calling it `tempdb`)
 ```
 mysql -u root -p -e "CREATE DATABASE tempdb"
 ```
