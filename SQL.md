@@ -5,6 +5,7 @@ Note: this is assuming you are using ubuntu
 ```
 sudo apt-get install mysql-server
 # give it a password (or don’t)  
+# if you leave it empty then don't use the `-p` flag in the other points here
 sudo apt-get install libmysqlclient-dev
 ```
 
