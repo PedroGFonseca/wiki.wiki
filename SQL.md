@@ -64,5 +64,6 @@ CREATE TABLE my_awesome_table (
     clientname VARCHAR(255),   # <--- string 
     clienturl VARCHAR(255),
     numberofvisits INT(64),
+    visitsperweek FLOAT,
     date DATE);
 ```
