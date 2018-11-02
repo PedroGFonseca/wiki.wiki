@@ -143,3 +143,41 @@ Right click, then hit Inspect
 
 References: 
 - [Python Web Scraping from DataQuest](https://www.dataquest.io/blog/web-scraping-tutorial-python/)
+
+
+# Selenium 
+
+## Installing 
+pip3 install selenium 
+
+Install [geckodriver](https://github.com/mozilla/geckodriver/releases)
+
+Put geckodriver in the place where selenium will look 
+[this](https://www.kenst.com/2016/12/installing-marionette-firefoxdriver-on-mac-osx/) seems to cover it 
+
+
+```
+# Testing to see if it runs
+from selenium import webdriver
+
+# open a firefox browser and navigate to a page 
+driver = webdriver.Firefox()
+
+# getting a website
+driver.get(url)
+```
+
+### To get xpath (easier in chrome)
+Inspect 
+Elements 
+right click on the source div 
+copy xpath 
+
+```
+# Extract data based on xpath
+driver.find_elements_by_xpath('//div[@title=buyer name]')
+
+# it is good practice to always close your browser
+driver.close()
+
+```
