@@ -1,0 +1,42 @@
+# dealing with sql dumps 
+
+## Installs
+
+sudo apt-get install mysql-server
+#### give it a password (or don’t)  
+
+sudo apt-get install libmysqlclient-dev
+
+
+## setting up database 
+ mysql -u root -p -e "CREATE DATABASE tempdb"
+
+#### this runs the script into tempdb 
+ mysql -u root -p tempdb < path_to_file 
+
+
+## Python installs 
+
+pip3 install mysqlclient 
+pip3 install sqlalchemy 
+
+
+# Python part
+
+import pandas as pd 
+from sqlalchemy import create_engine
+engine = create_engine('mysql://root:<whatever_your_password_is>@localhost/tempdb')  
+tables = {table: pd.read_sql_query('SELECT * from ' + table, engine) for table  in engine.table_names()}
+#### tables is now a pandas dataframe 
+
+# common errors 
+
+if table does not exist 
+### Open the thing: 
+mysql -u root -p tempdb
+
+### Create the table 
+ CREATE TABLE <table_name> <col names and types>
+ 
+### test that it works 
+DESCRIBE <table_name>
