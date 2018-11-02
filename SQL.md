@@ -15,7 +15,7 @@ mysql -u root -p -e "CREATE DATABASE tempdb"
 
 #### this runs the script that's in the dump into tempdb 
 ```
-mysql -u root -p tempdb <path_to_file> 
+mysql -u root -p tempdb < path_to_file
 ```
 
 ### Python installs 
