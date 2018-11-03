@@ -1,5 +1,7 @@
 # Regex 
 
+## Basics 
+
 `^` - at the start of the string 
 
 `$` - at the end of the string 
@@ -8,7 +10,9 @@
 
 `\S` - any character except white space 
 
-`*` - repeated
+`*` - repeated (can be 0 instances)
+
+`+` - repeated, but at least one instance 
 
 `{9}` - repeated exactly 9 times 
 
@@ -22,7 +26,14 @@
  
 `?` - lazy, gets the smallest possible string possible. 
 
+## A few examples 
 
+`\[(\S+)\]` - return the bit that's in parenthesis, as long as it isn't just whitespace or empty 
 
-## 
-re.findall('"link":"(.+?)"', string)
+## Methods 
+
+Return the match:
+`re.findall(expression, string)`
+
+Return True if there is a match:
+`re.search(expression, string)`
