@@ -17,7 +17,8 @@ virtualenv <virtual env name> -p python3  # or path to python3
 ## Activating a virtual env 
 `source <virtual env name>/bin/activate`
 
-## Making an alias for `workon`
+## ~Making an alias for `workon`~
+Doesn't actually work, must check other options 
 ```
 # open `.bashrc` and add the following: 
 export WORKON_HOME=$HOME/.virtualenvs
