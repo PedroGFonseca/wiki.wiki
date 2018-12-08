@@ -11,39 +11,53 @@ All data stored in a relational database is of a certain data type. Some of the 
 * DATE, the date formatted as YYYY-MM-DD for the year, month, and day
 * REAL, a decimal value 
 
-## creating a table 
+## creating a table
+```
 CREATE TABLE table_name (
-   column_1 data_type, 
-   column_2 data_type, 
-   column_3 data_type
+    column_1 data_type, 
+    column_2 data_type,
+    column_3 data_type
 );
+```
 
 ## adding entries 
+```
 INSERT INTO celebs (id, name, age) 
 VALUES (1, 'Justin Bieber', 22);
+```
 
 ## selecting all data in column 
+```
 SELECT name FROM celebs;
+```
 
 ## adding a column 
+```
 ALTER TABLE celebs 
 ADD COLUMN twitter_handle TEXT;
+```
 
 ## Updating a table
+```
 UPDATE celebs 
 SET twitter_handle = '@taylorswift13' 
 WHERE id = 4;
+```
 
 ## deleting a table 
+```
 DELETE FROM celebs 
 WHERE twitter_handle IS NULL
+```
 
 ## Constraints 
 Constraints that add information about how a column can be used are invoked after specifying the data type for a column. They can be used to tell the database to reject inserted data that does not adhere to a certain restriction. 
 Example: 
+```
 CREATE TABLE celebs (
    id INTEGER PRIMARY KEY, 
    name TEXT UNIQUE,
    date_of_birth TEXT NOT NULL,
    date_of_death TEXT DEFAULT 'Not Applicable'
 );
+```
