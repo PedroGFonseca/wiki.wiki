@@ -104,6 +104,18 @@ LIKE is not case sensitive!
 `a%` is a, apple, ardvaark, achtung...   
 `%man%` is kind of "contains man"   
 
+## missing values 
+You can use the commands `IS NULL`, `IS NOT NULL`
 
+## BETWEEN
+```
+SELECT *
+FROM movies
+WHERE name BETWEEN 'A' AND 'J';
+
+SELECT *
+FROM movies
+WHERE year BETWEEN 1990 AND 1999;
+```
 
 
