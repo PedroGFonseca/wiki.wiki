@@ -118,4 +118,8 @@ FROM movies
 WHERE year BETWEEN 1990 AND 1999;
 ```
 
+- BETWEEN two letters is not inclusive of the 2nd letter.
+- BETWEEN two numbers is inclusive of the 2nd number.
+
+
 
