@@ -130,8 +130,41 @@ WHERE year BETWEEN 1990 AND 1999
 ```
 
 ## OR 
+```
 SELECT *
 FROM movies
 WHERE year > 2014
    OR genre = 'action';
+```
 
+## ORDER 
+```
+SELECT *
+FROM movies
+WHERE imdb_rating > 8
+ORDER BY year DESC;
+```
+_Note: ORDER BY always goes after WHERE (if WHERE is present)_
+
+## LIMIT
+Number of rows to display 
+```
+SELECT *
+FROM movies
+LIMIT 10;
+```
+Notes: 
+- always goes at the end 
+- not supported in all SQL databases
+
+## CASE
+SQL Equivalent to if-then 
+```
+SELECT name,
+ CASE
+  WHEN imdb_rating > 8 THEN 'Fantastic'
+  WHEN imdb_rating > 6 THEN 'Poorly Received'
+  ELSE 'Avoid at All Costs'
+ END
+FROM movies;
+```
