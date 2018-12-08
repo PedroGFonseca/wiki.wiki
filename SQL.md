@@ -61,3 +61,40 @@ CREATE TABLE celebs (
    date_of_death TEXT DEFAULT 'Not Applicable'
 );
 ```
+
+### Selecting 
+```
+SELECT column1, column2 
+FROM table_name;
+```
+
+### aliaseseses
+```
+SELECT name AS 'Titles'
+FROM movies;
+```
+
+### Distinct
+
+DISTINCT is used to return unique values in the output. It filters out all duplicate values in the specified column(s).
+```
+SELECT DISTINCT tools 
+FROM inventory;
+```
+
+### WHERE
+```
+SELECT *
+FROM movies
+WHERE imdb_rating > 8;
+```
+
+### LIKE
+```
+SELECT * 
+FROM movies
+WHERE name LIKE 'Se_en';  # <--- Seven, Se7en, etc 
+```
+
+
+
