@@ -93,8 +93,17 @@ WHERE imdb_rating > 8;
 ```
 SELECT * 
 FROM movies
-WHERE name LIKE 'Se_en';  # <--- Seven, Se7en, etc 
+WHERE name LIKE 'Se_en';  
 ```
+LIKE is not case sensitive!   
+
+`_` is one missing character.  
+`Se_en` # <--- Seven, Se7en, etc   
+
+`%` is zero or more missing characters   
+`a%` is a, apple, ardvaark, achtung...   
+`%man%` is kind of "contains man"   
+
 
 
 
