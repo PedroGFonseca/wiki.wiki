@@ -175,3 +175,26 @@ SELECT COUNT(*)
 FROM table_name;
 ```
 
+## SUM, MIN, MAX, AVG 
+```
+SELECT MAX(downloads)
+FROM fake_apps;
+```
+
+## ROUND 
+```
+SELECT ROUND(price, 0)
+FROM fake_apps;
+```
+
+## GROUP BY 
+```
+SELECT year,
+   AVG(imdb_rating)
+FROM movies
+GROUP BY year
+ORDER BY year;
+```
+
+Note: looks like the group by part needs to be at the end 
+
