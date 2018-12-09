@@ -169,3 +169,9 @@ SELECT name,
 FROM movies;
 ```
 
+## COUNT 
+```
+SELECT COUNT(*)
+FROM table_name;
+```
+
