@@ -266,7 +266,7 @@ A common usage of CROSS JOIN is when we need to compare each row of a table to a
 (e.g. if you need to repeat the row 12 times, once for each month. Bit weird so far.)
 
 ## UNION 
-Concat tables along the vertical axis (makes sense if they have the same cols) 
+Stacks one dataset on top of another
 
 ```
 SELECT *
