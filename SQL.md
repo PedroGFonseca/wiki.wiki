@@ -198,3 +198,49 @@ ORDER BY year;
 
 Note: looks like the group by part needs to be at the end 
 
+Group by a calculation on a column: 
+```
+SELECT ROUND(imdb_rating),
+   COUNT(name)
+FROM movies
+GROUP BY 1
+ORDER BY 1;
+```
+Note: Here, the 1 refers to the first column in our `SELECT` statement, `ROUND(imdb_rating)`.
+
+## HAVING 
+A bit like `WHERE`, but for aggregations. `WHERE` would have operated at the line level. `HAVING` operates at the groups level.
+
+From stackoverflow: _"As a rule of thumb, use WHERE before GROUP BY and HAVING after GROUP BY. It is a rather primitive rule, but it is useful in more than 90% of the cases."_
+
+```
+SELECT year,
+   genre,
+   COUNT(name)
+FROM movies
+GROUP BY 1, 2
+HAVING COUNT(name) > 10;
+```
+**Important:** `HAVING` statement always comes after `GROUP BY`, but before `ORDER BY` and `LIMIT`.
+
+## Tables
+<img src="https://i.imgur.com/8kLL7wN.png" width="450">
+
+## Combining tables 
+```
+SELECT *
+FROM orders
+JOIN customers
+  ON orders.customer_id = customers.customer_id;
+```
+
+Another example: 
+```
+SELECT orders.order_id,
+   customers.customer_name
+FROM orders
+JOIN customers
+  ON orders.customer_id = customers.customer_id;
+```
+Notice the disambiguation of the column names. 
+
