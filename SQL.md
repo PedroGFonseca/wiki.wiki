@@ -244,3 +244,55 @@ JOIN customers
 ```
 Notice the disambiguation of the column names. 
 
+## Primary and foreign keys 
+Primary keys have a few requirements:
+- None of the values can be NULL.
+- Each value must be unique 
+- A table can not have more than one primary key column.
+
+When the primary key for one table appears in a different table, it is called a foreign key. 
+
+## Cross join 
+
+Join all combinations 
+```
+SELECT shirts.shirt_color,
+   pants.pants_color
+FROM shirts
+CROSS JOIN pants;
+```
+
+A common usage of CROSS JOIN is when we need to compare each row of a table to a list of values.
+(e.g. if you need to repeat the row 12 times, once for each month. Bit weird so far.)
+
+## UNION 
+Concat tables along the vertical axis (makes sense if they have the same cols) 
+
+```
+SELECT *
+FROM table1
+UNION
+SELECT *
+FROM table2;
+```
+
+Rules: 
+- Tables must have the same number of columns.
+- The columns must have the same data types in the same order as the first table.
+
+## WITH 
+Useful when one query requires a previous one. Looks like a way to preserve state for a bit by making a temporary table.  
+
+```
+WITH previous_results AS (     # <---- here, previous results becomes an alias 
+   SELECT ...
+   ...
+   ...
+   ...
+)
+SELECT *
+FROM previous_results
+JOIN customers
+  ON _____ = _____;
+```
+
