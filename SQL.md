@@ -165,6 +165,7 @@ SELECT name,
   WHEN imdb_rating > 8 THEN 'Fantastic'
   WHEN imdb_rating > 6 THEN 'Poorly Received'
   ELSE 'Avoid at All Costs'
- END
+ END AS 'Review'     # <---- this AS 'review' is optional, but makes it more readable
 FROM movies;
 ```
+
