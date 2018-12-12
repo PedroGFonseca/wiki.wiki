@@ -10,7 +10,10 @@
 1. When the instance you just created is available, click SSH
 1. You can now use the command line on the machine! Sudo, install git and stuff. 
 
-Note: you can also do all this with command line 
+Notes: 
+- you can also do all this with command line 
+- You can generally find a VM with the configuration that you need 
+
 
 ## Cloud storage 
 There are multiple types of storage. Cloud storage stages the data for any of the following: 
@@ -36,6 +39,7 @@ If you need to frequently read/write, or the data is streaming in, then cloud st
 
 Example of publishing to the web (Can be an html file):  
 `gsutil acl ch -u AllUsers:R gs://<YOUR-BUCKET>/earthquakes/*`
+
 
 ## Pricing: 
 - The calculator seems quite useful 
