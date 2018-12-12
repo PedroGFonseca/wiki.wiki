@@ -37,6 +37,9 @@ If you need to frequently read/write, or the data is streaming in, then cloud st
 Example of publishing to the web (Can be an html file):  
 `gsutil acl ch -u AllUsers:R gs://<YOUR-BUCKET>/earthquakes/*`
 
+## Pricing: 
+- The calculator seems quite useful 
+
 ## General notes: 
 - The idea is to have as few ops as possible 
 - You chose the number of cores and memory, and they take care of the rest 
