@@ -296,7 +296,7 @@ JOIN customers
   ON _____ = _____;
 ```
 
-## EXTRACT 
+### EXTRACT 
 The EXTRACT() function extracts a part from a given date.
 ```
 # Extract the year and month from a datetime:
