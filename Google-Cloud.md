@@ -106,14 +106,14 @@ Google Cloud Shell provides command-line access to your GCP resources. From the 
 
 ## Data processing architectures 
 
-### Asynchronous processing 
+### Cloud Pub/Sub (Asynchronous processing)
 - Balanced loads 
 - Gives high scalability and availability 
-- Decouples systems 
+- Decouples producers and consumers of data in large organizations and complex systems
 - Interestingly, allows the message to be delivered in one Google location, and transported in the internal fiber
 - Pub/sub is the serverless global message queue
 
-### Serverless data pipelines 
+### Dataflow (Serverless data pipelines) 
 - Dataflow is Noops data pipelines in Java or Python 
 - related to apache beam
 - Dataflow can apparently be an alternative to Spark
