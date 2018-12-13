@@ -72,6 +72,7 @@ Example of publishing to the web (Can be an html file):
 - Looks a lot like SQL 
 - Accessible through the browser 
 - Serverless data warehouse 
+- One of the advantages of using a global data warehouse like BigQuery is that you get to mash up unrelated datasets quite easily.
 
 #### How to write to Big Query 
 - Should not to be too tricky 
@@ -93,9 +94,30 @@ Example of publishing to the web (Can be an html file):
 - the combo allows notebooks to work on top of huge datasets 
 -
 
+## Tensorflow 
+- When you have a column which has values that appear fewer than 5 times, you should discard them, or it will tend to overfit (memorize) that particular number. For instance this may happen with day number 77 in a two year dataset.
 
 ## Cloud shell 
 Google Cloud Shell provides command-line access to your GCP resources. From the GCP Console click the Cloud Shell icon on the top right toolbar
+
+## CloudML Engine (Prebuilt ML models) 
+- No-ops ML at scale 
+- You can use ML APIs directly 
+
+## Data processing architectures 
+
+### Asynchronous processing 
+- Balanced loads 
+- Gives high scalability and availability 
+- Decouples systems 
+- Interestingly, allows the message to be delivered in one Google location, and transported in the internal fiber
+- Pub/sub is the serverless global message queue
+
+### Serverless data pipelines 
+- Dataflow is Noops data pipelines in Java or Python 
+- related to apache beam
+- Dataflow can apparently be an alternative to Spark
+- Excellent for real time arriving data 
 
 
 ## Pricing: 
