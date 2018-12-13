@@ -14,6 +14,7 @@ Notes:
 - you can also do all this with command line 
 - You can generally find a VM with the configuration that you need 
 
+![](https://i.imgur.com/umAka0X.png)
 
 ## Cloud storage 
 There are multiple types of storage. Cloud storage stages the data for any of the following: 
@@ -40,11 +41,68 @@ If you need to frequently read/write, or the data is streaming in, then cloud st
 Example of publishing to the web (Can be an html file):  
 `gsutil acl ch -u AllUsers:R gs://<YOUR-BUCKET>/earthquakes/*`
 
+## Cloud SQL 
+- You can have it only up when you need it, and have flexible pricing 
+- Particularly good when you don't need it 24/7 
+- You can schedule backups 
+- You seem to have to whitelist your IP, not obvious 
+
+## Datastore 
+- Used to go to petabytes 
+- You write entire objects 
+- Great for hierarchical 
+- You can then search in some crazy ass way 
+- May replace SQL 
+- Is like a persistant hashmap 
+- Returns iterables from search 
+- Feels a lot more object oriented 
+
+## Bigtable 
+- Useful for high throughput data
+- Good for writing petabytes 
+- Not great for editing a single entry 
+- Scaleable flattened data 
+- Search based on key 
+- Stocks would probably fall under this one 
+- "Tall and narrow"
+   - For instance instead of having booleans, you might have a single colummn with a list of the cols where it is true 
+
+## BigQuery 
+- Query language 
+- Looks a lot like SQL 
+- Accessible through the browser 
+- Serverless data warehouse 
+
+#### How to write to Big Query 
+- Should not to be too tricky 
+- You can also stream data using Cloud Data Flow and do queries on the fly if needed 
+- Alternatively you can leave the data as it is (raw), and make a federated data store
+- You can do JOINs from a Google sheet to a big ass database using big table to do a query 
+
+#### DataLab 
+- Jupyter notebook for python code 
+- Used to indteract with Big Query 
+- You can adapt the VP that's running the notebook server, and the notebook can persist in Github, etc 
+
+#### Starting datalab
+- In cloud shell use `datalab create` 
+- Or `datalab create` from local command line if you have gcloud installed locally 
+
+#### BigQuery and notebooks 
+- python package: `google.datalab.bigquery as bq`
+- the combo allows notebooks to work on top of huge datasets 
+-
+
+
+## Cloud shell 
+Google Cloud Shell provides command-line access to your GCP resources. From the GCP Console click the Cloud Shell icon on the top right toolbar
+
 
 ## Pricing: 
 - The calculator seems quite useful 
 
 ## General notes: 
+- google.cloud.solutions has some boilerplates which may be relevant 
 - The idea is to have as few ops as possible 
 - You chose the number of cores and memory, and they take care of the rest 
 - Discounts are applied after the fact (e.g. if you ran for an entire month, it retroactively becomes a monthly bill, 15% discounted) 
@@ -56,4 +114,4 @@ Example of publishing to the web (Can be an html file):
 * [Cloud Storage using Python](https://cloud.google.com/python/getting-started/using-cloud-storage)
 * [Setting up](https://cloud.google.com/appengine/docs/standard/python/googlecloudstorageclient/setting-up-cloud-storage)
 * [Getting serving URL](https://stackoverflow.com/questions/20851179/how-do-i-get-the-serving-url-for-google-cloud-storage-file-objects-on-app-engine)
-* [Clear example request](https://stackoverflow.com/questions/6566383/clear-example-of-using-google-app-engine-images-get-serving-url)
+* [Clear example request](https://stackoverflow.com/questions/6566383/clear-example-of-using-google-app-engine-images-get-serving-
