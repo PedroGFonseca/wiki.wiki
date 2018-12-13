@@ -296,3 +296,9 @@ JOIN customers
   ON _____ = _____;
 ```
 
+## EXTRACT 
+The EXTRACT() function extracts a part from a given date.
+```
+# Extract the year and month from a datetime:
+SELECT EXTRACT(YEAR_MONTH FROM "2017-06-15 09:34:21");
+```
