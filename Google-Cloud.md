@@ -1,5 +1,9 @@
-## Creating Compute Engine Instance 
+## Compute Engine Instances 
+- Used to compute 
+- Should not be left permanently on, should only go on when needed 
+- You can generally find a VM with the configuration that you need 
 
+### How to create them 
 1. In the GCP Console, on the Navigation menu (8ab244f9cffa6198.png), click Compute Engine.
 1. Click Create and wait for a form to load. You will need to change some options on the form that comes up.
 1. For Name, leave the default value, for Region, select us-central1, and for Zone, select us-central1-a.
@@ -12,7 +16,6 @@
 
 Notes: 
 - you can also do all this with command line 
-- You can generally find a VM with the configuration that you need 
 
 ![](https://i.imgur.com/umAka0X.png)
 
