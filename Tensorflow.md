@@ -20,7 +20,8 @@ You will probably live in the top two layers (and maybe Keras has made this char
 - Cloud Machine Learning Engine is hosted Tensorflow. 
 
 ## Programming in Tensorflow 
-Lazy evaluation (to make the switch from Python to c++ easier)
+- Lazy evaluation (to make the switch from Python to c++ easier)
+
 First you build the DAG 
 ```
 a = ft.constant([5, 3, 8])
@@ -32,3 +33,6 @@ Then you run it
 with tf.Session() as sess:
     result = sess.run(c)
 ```
+
+You can also run in `tf.eager`, with eager mode. This executes operations imperatively. This can be useful for development, but not for production. 
+
