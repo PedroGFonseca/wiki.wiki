@@ -84,7 +84,12 @@ y = x[:, 1]
 ![](https://i.imgur.com/CwmLDNt.png)
 
 - Placeholders are the equivalent of inputs to functions, to avoid hardcoding amounts. 
+```
 a = tf.placeholder('float', None)
 ...
 with tf.Session() as session:
     session.run(b, feed_dict={a: [1, 2, 3]})
+```
+
+## Tensorflow Python API 
+
