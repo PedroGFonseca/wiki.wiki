@@ -30,9 +30,61 @@ c = tf.add(a, b)
 ```
 Then you run it 
 ```
-with tf.Session() as sess:
+with tf.Session() as sess:  # this ensures the session is closed when we are done 
     result = sess.run(c)
 ```
 
 You can also run in `tf.eager`, with eager mode. This executes operations imperatively. This can be useful for development, but not for production. 
 
+`z.eval()` is a shortcut, and is used instead of `sess.run()`
+
+For the most frequent operations you can just use (for instance) `a + b` instead of tf.add(a, b)
+
+### tf.eager 
+For debugging / development eager mode is useful 
+
+To switch modes, run `tfe.enable_eager_execution()`
+
+### Visualising a graph 
+
+Create the output graph with (example) 
+```
+with tf.Session() as sess:
+    with tf.summary.FileWriter('summaries', sess.graph) as writer:
+        a1, a3 = sess.run([z1, z3])
+```
+- You can then visualise this graph with Tensorboard (optionally you can put it on Google Cloud storage) 
+- Can be launched from 
+    - datalab 
+    - cloudshell 
+
+### Tensor and Variable 
+
+##### Tensor
+You can create tensors by stacking constants, for instance 
+```
+x1 = tf.constant([2, 3, 4])
+x2 = tf.stack([x1, x1])
+x3 = tf.stack([x2, x2, x2,x2])
+```
+
+You can also slice tensors to get "sub-tensors": 
+```
+x = tf.constant([[3, 5, 7], 
+                  4, 6, 8])
+y = x[:, 1]
+```
+
+##### Variable
+- Variables can change value during the computation 
+  - They are created with the `get_variable` within a `variable scope`
+  - They are generally initialised with a truncated `normal_normal_initialiser`, and `trainable=True` (some exceptions to trainable=True, such as transfer learning) 
+- They are initialised with `global_variables_initialiser().run()`
+
+![](https://i.imgur.com/CwmLDNt.png)
+
+- Placeholders are the equivalent of inputs to functions, to avoid hardcoding amounts. 
+a = tf.placeholder('float', None)
+...
+with tf.Session() as session:
+    session.run(b, feed_dict={a: [1, 2, 3]})
