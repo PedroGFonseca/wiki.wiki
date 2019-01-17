@@ -100,7 +100,37 @@ with tf.Session() as session:
 - Try to fake the input data by hard-coding some input in another interpreter 
 - add a bunch of print statements 
 
+#### Shape problems 
 - Batches often send incomplete data in the last batch, leading to shape sizes, which no longer match the batch size. That's when you get something like `(?, 3)`
 
 - Shape coercing is done with `tf.reshape`, `tf.expand_dims`, `tf.slice`, `tf.squeeze`
+
+> `reshape()` is the only one you actually need, `expand_dims` and `squeeze` are just cases of these.  
+> `tf.expand_dims(n)` --> changes the dimentions of the tensor to n
+> `tf.squeeze()` --> removes dimensions 
+> `tf.slice(x, start_position, [dim1, dim2, ...])` --> long form way of slicing 
+
+#### Datatype errors 
+- You can't add floating point arrays to integer arrays. It doesn't "know" if you want to round to inter, or turn everything into float. 
+- to solve this, you use `tf.cast`
+
+#### Debugging full programs 
+
+- Sometimes errors just happen under certain circumstances (e.g. at a particular batch)
+
+Tools: 
+- `tf.print`
+  - Can be used to log specific tensor values. 
+- Prints the actual value, avoiding the lazy execution issue
+- Example: 
+```
+print_ab = tf.Print(s, [a,b])
+s = tf.where(tf.is_nan(s), print_ab, s)
+```
+
+> - `tfdbg` --> debug! 
+> - tensorboard --> also very useful for debugging
+
+Changing the log verbosity can sometimes help with debugging 
+- `tf.logging.set_verbosity(tf.logging.INFO)`
 
