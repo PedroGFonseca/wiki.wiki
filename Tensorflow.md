@@ -93,3 +93,14 @@ with tf.Session() as session:
 
 ## Tensorflow Python API 
 
+#### Debugging 
+- Try to isolate the method in question 
+
+#### Approach to most common error messages 
+- Try to fake the input data by hard-coding some input in another interpreter 
+- add a bunch of print statements 
+
+- Batches often send incomplete data in the last batch, leading to shape sizes, which no longer match the batch size. That's when you get something like `(?, 3)`
+
+- Shape coercing is done with `tf.reshape`, `tf.expand_dims`, `tf.slice`, `tf.squeeze`
+
