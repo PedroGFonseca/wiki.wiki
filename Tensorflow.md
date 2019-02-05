@@ -188,6 +188,78 @@ feature_column has lots of options
 
 The predict returns a generator,  to loop over predictions 
 
+# Using tf.estimator end to end 
+
+```
+# Machine Learning using tf.estimator
+
+# df here is a pandas dataframe
+def make_input_fn(df, num_epochs, label):
+    return tf.estimator.inputs.pandas_input_fn(
+        x=df,
+        y=df[label],
+        batch_size=128,
+        num_epochs=num_epochs,
+        shuffle=True,
+        queue_capacity=1000,  # shuffle buffer size
+        num_threads=1,
+    )
+
+
+def make_feature_cols(features):
+    # assuming in this case we want everything numeric
+    input_cols = [tf.feature_column.numeric_column(k) for k in features]
+    return input_cols
+
+
+def clear_checkpoints(path):
+    # given that we have checkpoints, we should be able to clear them easily
+    shutil.rmtree(path, ignore_errors=True)
+
+
+# creating a model
+model = tf.estimator.LinearRegressor(feature_columns=make_feature_cols('my_features'),
+                                     model_dir='my_path')
+
+# training
+model.train(input_fn=make_input_fn(df_train,
+                                   num_epochs=10,
+                                   label='my_label'))
+
+
+# evaluate
+def print_rmse(model, df):
+    metrics = model.evaluate(input_fn=make_input_fn(make_input_fn(df,
+                                                                  num_epochs=1,
+                                                                  label='my_label')))
+    print(np.sqrt(metrics['average_loss']))
+
+
+# tensorflow,
+import itertools
+# here we are loading the saved model.
+# Interesting that we kind of instanciate it again.
+model = tf.estimator.LinearRegressor(feature_columns = make_feature_cols('my_features'),
+                                     path='my_path')
+
+preds_iter = model.predict(input_fn = make_input_fn(df_valid, 1))
+
+preds = [pred['predictions'][0] for pred in list(itertools.islice(preds_iter, 5))]
+# wow that was ugly
+
+# Now for a DNN
+clear_checkpoints('my_path') # <-- important!
+model = tf.estimator.DNNRegressor(hidden_units = [32, 8 ,2],
+                                  feature_columns = make_feature_cols(features),
+                                  model_dir = 'my_path' # actually I should put it somewhere different
+                                  )
+model.train(input_fn = make_input_fn(df_train,
+                                     num_epochs=100))
+
+print_rmse(model, df_valid)
+
+
+```
 # Dataset API 
 
 Used to feed data (which may not fit in memory) to the classifier for training 
