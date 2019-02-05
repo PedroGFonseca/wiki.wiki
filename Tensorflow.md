@@ -34,6 +34,22 @@ with tf.Session() as sess:  # this ensures the session is closed when we are don
     result = sess.run(c)
 ```
 
+Notice how to feed data with the placeholders: 
+```
+def simple_function(a, b):
+  return a+b
+
+z = tf.placeholder('int64', None)
+x = tf.placeholder('int64', None)
+
+my_result = simple_function(z, x)
+
+with tf.Session() as sess:
+  print(sess.run(my_result, # <--- Can't be a function, or crazy errors happen
+                 feed_dict={z: 1, x:3})  # <-- this defines the input features 
+       )
+```
+
 You can also run in `tf.eager`, with eager mode. This executes operations imperatively. This can be useful for development, but not for production. 
 
 `z.eval()` is a shortcut, and is used instead of `sess.run()`
