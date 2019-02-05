@@ -134,3 +134,65 @@ s = tf.where(tf.is_nan(s), print_ab, s)
 Changing the log verbosity can sometimes help with debugging 
 - `tf.logging.set_verbosity(tf.logging.INFO)`
 
+# tf estimator 
+
+You don’t actually need to use the layers module anymore. Fun! 
+
+pre-made estimators have the same API, so you can just try a bunch of them
+
+I mean seriously, how cool is this?
+￼![](https://i.imgur.com/PWYmNou.png)
+
+Feature column API packs data into the input vector. In this case the categorical will be one-hot-encoded. 
+feature_column has lots of options
+
+The predict returns a generator,  to loop over predictions 
+
+Structuring the inputs is a bit weirder: 
+￼![](https://i.imgur.com/SP8b9fu.png)
+(here each batch has the entire dataset) 
+ Providing data for predicting: 
+￼![](https://i.imgur.com/0d6t0LY.png)
+
+
+When you instantiate, it’s pretty scikitty 
+￼![](https://i.imgur.com/zAjsgyd.png)
+
+
+Hyperparameters are supposed to have decent defaults
+￼![](https://i.imgur.com/NsBU4uM.png)
+
+
+Checkpointing 
+
+You will want to check how your model is doing every once in a while. 
+You specify the folder for saving: 
+![](https://i.imgur.com/dckCUjW.png)
+￼
+
+if you don’t delete the checkpoints directory, it will always start from there (which can cause some bugs, btw) 
+
+Oh baby, there is support for both numpy and pandas 
+![](https://i.imgur.com/Um9fQVO.png)
+￼
+From pandas it catches the names of the features <3
+
+Chasing the epochs (number of times to use the training set) OR the steps OR the max steps 
+￼![](https://i.imgur.com/UqLH3kU.png)
+
+Training on cloud 
+![](https://i.imgur.com/u3HRjhd.png)￼
+
+Datalab allows you to start working on a sample 
+
+
+generally tasks are split into task.py and model.py 
+Basic —> 1 machine 
+Standard —> cluster 
+basic_GPU —> GPUs 
+basic_TPU —> TPU
+
+When training, avoid multi-region, which is better for web serving 
+
+Cloud ML engine prediction pipeline 
+
