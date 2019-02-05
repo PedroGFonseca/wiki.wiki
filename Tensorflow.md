@@ -188,6 +188,82 @@ feature_column has lots of options
 
 The predict returns a generator,  to loop over predictions 
 
+# Dataset API 
+
+Used to feed data (which may not fit in memory) to the classifier for training 
+
+Let's say that you have the dataset sharded into csvs
+
+There are a number of Dataset classes: 
+- `df.data.Dataset`
+  - `.TextLineDataset` # you will use this one for csvs 
+  - `.TFRecordDataset`
+  - `.FixedLengthRecordDataset`  
+
+These will be passed as `input_fn` for `tf.estimator.Estimator`
+You can also create other generators. 
+
+Example of reading csvs: 
+
+```
+
+
+def decode_line(row):
+    # careful: cols here isn't a list of names, it is the actual data
+    cols = tf.decode_csv(row,
+                         record_defaults=[[0],
+                                          ['house'],
+                                          [0]])
+    # record_defaults: everyone treats this as if it makes sense ...
+    #   seems to be one example of type from the first row, but hard to tell
+
+    features = {'sq_footage': cols[0],
+                'type': cols[1]}
+
+    label = cols[2]
+
+    return features, label
+
+# if only 1 csv:
+dataset = tf.data.TextLineDataset('train_1.csv').map(decode_line)
+
+# if multiple csv files:
+dataset = tf.data.Dataset.list_files('train.csv-*').flat_map(tf.data.TextLineDataset).map(decode_line)
+# the -* will match the format , and get all the csv files
+
+dataset = dataset.shuffle(1000).repeat(15).batch(128)
+# shuffle --> size of the shuffle buffer
+# repeat  --> number of epochs
+# batch   --> batch size
+
+
+def input_fn():  # no input, dataset seems to be global
+
+    # this is a bit of black magic, but seems to always be this way
+    # relevant for the deferred execution
+    features, label = dataset.make_one_shot_iterator().get.next()
+
+    # always this way, these are tf.nodes, not datasets
+    return features, label
+
+# assuming we had some sort of model defined:
+model.train(input_fn)
+
+
+
+
+# Interesting note: you can also do preprocessing. Here is an example
+# note: not sure what this example actually does
+dataset = tf.data.TextLineDataset(filename)\
+    .skip(num_header_lines)\
+    .map(add_key)\
+    .map(decode_csv)\
+    .map(lambda f, l: preproc(f), l)\
+    .filter(is_valid)\
+    .cache()
+
+```
+
 Structuring the inputs is a bit weirder: 
 ￼![](https://i.imgur.com/SP8b9fu.png)
 (here each batch has the entire dataset) 
