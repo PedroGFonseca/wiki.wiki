@@ -59,7 +59,31 @@ For the most frequent operations you can just use (for instance) `a + b` instead
 ### tf.eager 
 For debugging / development eager mode is useful 
 
-To switch modes, run `tfe.enable_eager_execution()`
+To switch modes, run `tfe.enable_eager_execution()
+
+Note: it may make more sense to work in eager, and then switch it off when you want to go to production.
+
+```
+#TODO: Write TensorFlow code to compute area of a 
+#  SET of triangles given by their side length
+
+def compute_area(sides):
+  a = sides[:, 0]
+  b = sides[:, 1]
+  c = sides[:, 2]
+
+  s = (a + b + c) / 2
+  list_of_areas = tf.sqrt(s * (s-a) * (s-b) * (s-c))
+
+  return list_of_areas
+
+before = tf.constant([
+      [5.0, 3.0, 7.1],
+      [2.3, 4.1, 4.8]
+    ])
+print(compute_area(before))
+
+```
 
 ### Visualising a graph 
 
