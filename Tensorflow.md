@@ -327,11 +327,14 @@ if only 1 csv:
 ```
 dataset = tf.data.TextLineDataset('train_1.csv').map(decode_line)
 ```
-if multiple csv files:
+if multiple csv files
 ```
-dataset = tf.data.Dataset.list_files('train.csv-*').flat_map(tf.data.TextLineDataset).map(decode_line)
-# the -* will match the format , and get all the csv files
+dataset = tf.data.Dataset\
+    .list_files('train.csv-*')\
+    .flat_map(tf.data.TextLineDataset)\
+    .map(decode_line)
 ```
+_(note: the -* will match the format , and get all the csv files)_
 
 In either case, it is good practice to shuffle your files: 
 ```
@@ -369,55 +372,64 @@ dataset = tf.data.TextLineDataset(filename)\
     .cache()
 ```
 
-Structuring the inputs is a bit weirder: 
-￼![](https://i.imgur.com/SP8b9fu.png)
-(here each batch has the entire dataset) 
+Structuring the inputs: 
+```
+def train_input_fn():
+    features = {"sq_footage": [100, 200, 300, 100, 200, 300],
+        "type": ['house', 'house', 'apt', 'apt', 'apt']}
+
+    labels = [500, 1000, 15000, 800, 1300, 1900]
+
+    return features, labels 
+```
+_(note: here each batch has the entire dataset)_
+
  Providing data for predicting: 
-￼![](https://i.imgur.com/0d6t0LY.png)
+```
+def predict_input_fn():
+    features = {"sq_footage": [1500, 1800],
+                "type": ["House", "apt"]}
 
+    return features 
+```
 
-When you instantiate, it’s pretty scikitty 
-￼![](https://i.imgur.com/zAjsgyd.png)
+When you instantiate, it’s pretty scikitty   
+`model = tf.estimator.DNNRegressor(featcols, hidden_units=[3,2])`
 
-
-Hyperparameters are supposed to have decent defaults
-￼![](https://i.imgur.com/NsBU4uM.png)
+Hyperparameters are supposed to have decent defaults, but can naturally be tuned (more on this later) 
 
 
 Checkpointing 
 
 You will want to check how your model is doing every once in a while. 
 You specify the folder for saving: 
-![](https://i.imgur.com/dckCUjW.png)
-￼
+```
+model = tf.estimator.LinearRegressor(featcols, './model_trained')
+model.train(train_input_fn, steps=100)
+```￼
 
 if you don’t delete the checkpoints directory, it will always start from there (which can cause some bugs, btw) 
 
-Oh baby, there is support for both numpy and pandas 
-![](https://i.imgur.com/Um9fQVO.png)
-￼
-From pandas it catches the names of the features <3
+Native support for pandas example: 
+```
+def pandas_train_input_fn(df, target):
+    features = df.columns.pop(target)
+    train_input = tf.estimator.inputs.pandas_input_fn(
+        x=df[features],
+        y=df[target],
+        batch_size=128,
+        num_epochs=10,
+        shuffle=True,
+        queue_capacity=1000
+    )
+    return train_input
+```￼
 
-Chasing the epochs (number of times to use the training set) OR the steps OR the max steps 
-￼![](https://i.imgur.com/UqLH3kU.png)
+#### Steps, Max_Steps and Epochs 
+When doing `model.train`, you can define the number of steps, or the max number of step (the later will be useful for warm starts). The epochs the number of times you use the entire data. If you define all 3 parameters I believe this will become over defined. 
+ 
 
-Training on cloud 
-![](https://i.imgur.com/u3HRjhd.png)￼
-
-Datalab allows you to start working on a sample 
-
-
-generally tasks are split into task.py and model.py 
-Basic —> 1 machine 
-Standard —> cluster 
-basic_GPU —> GPUs 
-basic_TPU —> TPU
-
-When training, avoid multi-region, which is better for web serving 
-
-Cloud ML engine prediction pipeline 
-
-# Distributed training 
+## Distributed training 
 The MLEngine handles distribution  
 We work with config files, then `tf.estimator.train_and_evaluate` will take care of things.
 
@@ -569,3 +581,16 @@ The steps are:
 1. run training 
 1. shut down tensorboard (wow really...) 
 
+
+## Training on cloud 
+
+Datalab allows you to start working on a sample 
+
+
+generally tasks are split into task.py and model.py 
+Basic —> 1 machine 
+Standard —> cluster 
+basic_GPU —> GPUs 
+basic_TPU —> TPU
+
+When training, avoid multi-region, which is better for web serving 
