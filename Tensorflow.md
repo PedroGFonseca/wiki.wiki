@@ -1,3 +1,6 @@
+### TODO: 
+- clean this up, especially long code pieces 
+
 ## What is tensorflow?
 
 - Numerical computation platform that uses directed acyclic graphs (DAG)  
@@ -383,4 +386,58 @@ basic_TPU —> TPU
 When training, avoid multi-region, which is better for web serving 
 
 Cloud ML engine prediction pipeline 
+
+# Distributed training 
+The MLEngine handles distribution  
+We work with config files, then `tf.estimator.train_and_evaluate` will take care of things.
+
+Steps: 
+- Chose estimator 
+- provide run config
+- provide train and eval data
+
+Example of `run_config`:
+
+```
+run_config = tf.estimator.RunConfig(
+    model_dir = output_dir,
+    save_summary_steps = 100,
+    save_checkpoints_steps = 2000) 
+```
+Train spec tells the estimator how to get training data (use Dataset API) 
+```
+train_spec = tf.estimator.TranSpec(input_fn=train_input_fn, max_steps=50000)
+```
+
+Eval spec controls evaluation
+```
+eval_spec = tf.estimator.EvalSpec(
+    input_fn=evan_input_fn,
+    steps=100,  # evals every 100 batches (actually uses separate server)
+    throttle_secs = 600,  # but at least once every 10 minutes
+    exports = ...  # not covered here yet 
+)
+```
+
+The estimator will now use what we've defined above:
+```
+estimator = tf.estimator.LinearRegressor(config=run_config, train_spec, eval_spec)
+```
+
+#### Note on shuffling
+With distributed training it is very important to use shuffle from the dataset api, it's not enough to have pre-shuffled. 
+
+Also, you can actually shuffle the file names (so that servers don't get fed sequential file names): 
+
+Example of proper shuffling: 
+```
+dataset = tf.data.Dataset.list_files("train.csv-*") \
+    .shuffle(100) \
+    .flat_map(tf.data.TextLineDataset) \
+    .map(decode_csv)
+
+dataset = dataset.shuffle(1000) \
+    .repeat(15) \
+    .batch(128)
+```
 
