@@ -583,12 +583,88 @@ The steps are:
 1. shut down tensorboard (wow really...) 
 
 
-## Training on cloud 
+# ML in the cloud 
 
-Datalab allows you to start working on a sample 
+Steps: 
+1. Use tf to create the graph and training application 
+1. package the trainer application 
+1. configure and start a cloudML engine job 
+
+Logic is generally broken into: 
+1. task.py file - entry point that knows job level details (ops stuff) 
+1. model.py file - actual ML part 
+
+Example of a `model.py`:
+```
+def train_and_evalutate(args): 
+    estimator = tf.estimator.DNNRegressor(
+        model_dir=args['output_dir'],
+        feature_columns = args['feature_columns'],
+        hidden_units=args['hidden_units']
+    train_spec = tf.estimator.TrainSpec(
+        input_fn=read_dataset(
+            args['train_data_paths'], 
+            batch_size=args['train_batch_size'], 
+            mode=tf.contrib.learn.ModeKeys.Train
+        ), 
+        max_steps=args['train_steps'])
+    exporter = tf.estimator.LatestExporter('exporter', serving_input_fn)
+    eval_spec = tf.estimator.EvalSpec(...)
+    tf.estimator.train_and_evaluate(estimator, train_spec, eval_spec)
+```
+Example of a `task.py`
+```
+parser.add_argument('--train_data_paths', required=True)
+parser.add_arguemnt('--train_steps', ...)
+
+```
+
+### Packaging for deployment 
+Packaging follows quite strict rules. This is an example for taxifare 
+```
+taxifare/
+taxifare/PKG-INFO
+taxifare/setup.cfg
+taxifare/setup.py
+taxifare/trainer/
+taxifare/trainer/__init__.py
+taxifare/trainer/task.py
+taxifare/trainer/model.py 
+```
+
+To test that this worked, use the following black magic: 
+```
+export PYTHONPATH=${PYTHONPATH}: /somedir/taxifare
+
+python -m trainer.task \
+          --train_data_paths = /somedir/datasets/*train* \
+          --train_data_paths = /somedir/datasets/*valid* \
+          --train_data_paths = /somedir/output \
+          --train_steps=100 --job-dir=/tmp
+```
+
+More black magic for testing we have everything right: 
+
+```
+gcloud ml-engine local train \
+    --module-name=trainer.task \
+    --package-path=/somedir/taxifare/trainer \
+    -- \
+    -- train_datapaths etc.
+    REST as before
+```
+
+Actually running it: 
+```
+gcloud ml-engine jobs submit training $JOBNAME \
+    --region=$REGION \
+    --module-name=trainer.task \
+    --job-dir=$OUTDIR --staging-bucket=gs://$BUCKET \
+    --scale-tier=BASIC \ 
+    REST as before 
+```
 
 
-generally tasks are split into task.py and model.py 
 Basic —> 1 machine 
 Standard —> cluster 
 basic_GPU —> GPUs 
