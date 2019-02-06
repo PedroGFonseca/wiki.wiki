@@ -406,7 +406,6 @@ You specify the folder for saving:
 ```
 model = tf.estimator.LinearRegressor(featcols, './model_trained')
 model.train(train_input_fn, steps=100)
-```￼
 
 if you don’t delete the checkpoints directory, it will always start from there (which can cause some bugs, btw) 
 
@@ -529,7 +528,7 @@ def serving_input_fn():
     }
 
     return tf.estimator.export.ServingInputReceiver(features, json)
-
+```
 # defining the exporter. Latest is the simpler version. 
 exp = tf.estimator.LatestExporter('pricing', serving_input_fn)
 # now everything gets added to the eval epec
