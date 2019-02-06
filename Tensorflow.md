@@ -1,6 +1,9 @@
 ### TODO: 
 - clean this up, especially long code pieces 
+- standardize the title levels 
+- Make a basic table of contents 
 
+# Overview and low level TF 
 ## What is tensorflow?
 
 - Numerical computation platform that uses directed acyclic graphs (DAG)  
@@ -134,7 +137,7 @@ with tf.Session() as session:
     session.run(b, feed_dict={a: [1, 2, 3]})
 ```
 
-## Tensorflow Python API 
+### Tensorflow Python API 
 
 #### Debugging 
 - Try to isolate the method in question 
@@ -177,8 +180,9 @@ s = tf.where(tf.is_nan(s), print_ab, s)
 Changing the log verbosity can sometimes help with debugging 
 - `tf.logging.set_verbosity(tf.logging.INFO)`
 
-# tf estimator 
+# Machine Learning with TF 
 
+## TF.estimator 
 You don’t actually need to use the layers module anymore. Fun! 
 
 pre-made estimators have the same API, so you can just try a bunch of them
@@ -194,7 +198,7 @@ The predict returns a generator,  to loop over predictions
 # Using tf.estimator end to end 
 
 ```
-# Machine Learning using tf.estimator
+## Machine Learning using tf.estimator
 
 # df here is a pandas dataframe
 def make_input_fn(df, num_epochs, label):
@@ -324,9 +328,6 @@ def input_fn():  # no input, dataset seems to be global
 # assuming we had some sort of model defined:
 model.train(input_fn)
 
-
-
-
 # Interesting note: you can also do preprocessing. Here is an example
 # note: not sure what this example actually does
 dataset = tf.data.TextLineDataset(filename)\
@@ -440,4 +441,79 @@ dataset = dataset.shuffle(1000) \
     .repeat(15) \
     .batch(128)
 ```
+
+### Using tensorboard 
+
+Fraction of zero values: if you are using a DNN with RELU, then the fraction of zeros is relevant. If all are producing zeros, the NN is dead. 
+
+If you are making a custom estimator, you can fully customise what to monitor by using `tf.summary` (not going there now) 
+
+Observing histograms can help spot needs such as regularization, etc. 
+
+For images and sounds you can "see" and "hear" what is going on, which is freaking awesome. 
+
+
+### Deploy - serving input functions  
+What we want is to have a live, auto-scaled REST API, waiting to receive JSON traffic. 
+We will therefore have to make an input function that accepts JSON. 
+
+This will be the `serving_input_function` (as opposed to the old `training_input_function`.
+
+The serving input function will actually only run once, and create the graph (not with every json that arrives). It is therefore important to create it using tensorflow commands. 
+
+```
+def serving_input_fn():
+    json = {
+        'sq_footage': tf.placeholder(tf.int32,
+                                     [None]  # <-- this is the batch size
+                                     ),
+        'prop_type': tf.placeholder(tf.string,
+                                    [None])
+    }
+
+    # now you'd do your transformations to your heart's content
+
+    features = {
+        'sq_footage': json['sq_footage'],
+        'type': json['prop_type'],
+    }
+
+    return tf.estimator.export.ServingInputReceiver(features, json)
+
+# defining the exporter. Latest is the simpler version. 
+exp = tf.estimator.LatestExporter('pricing', serving_input_fn)
+# now everything gets added to the eval epec
+eval_sepc = tf.estimator.EvalSpec(exporters=exp, ...)
+```
+This will now create a numbered folder, which is the model. It has a saved_model.pb inside.
+
+To send requests to this, you can use the following command line command: 
+`gcloud ml-engine predict --model <model_name> --json-instances data.json`
+
+An example request would be 
+```
+{"instances": [
+    {"sq_footage": 1520, "prop_type": "apt"}, 
+    {"sq_footage": 1520, "prop_type": "house"}
+]}
+```
+To get predictions directly from a model stored on disk (without deploying): 
+`gcloud ml-engine local predict --model-dir <path to containing folder> --json-instances test_jsons.txt`, where the test_jsons.txt is a list of json objects in a file, one object per line. 
+
+Optional: more advanced example, where we are working on images, but want to send them over the web compressed: 
+```
+def serving_input_fn():
+    json = {'jpeg_bytes': tf.placeholder(tf.string, [None])}
+
+    def decode(jpeg):
+        pixels = tf.image.decode_jpeg(jpeg, channels=3)
+        return pixels
+
+    pics = tf.map_fn(decode, json['jpeg_bytes'], dtype=tf.uint8)
+    features = {'pics': pics}
+    return tf.estimator.export.ServingInputReceiver(features, json)
+```
+
+The json would be 
+`{"jpeg_bytes": {"b64"}}`
 
