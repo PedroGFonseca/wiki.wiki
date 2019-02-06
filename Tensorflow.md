@@ -1,3 +1,27 @@
+- [Overview and low level TF](#overview-and-low-level-tf)
+  - [What is tensorflow?](#what-is-tensorflow)
+    - [API hierarchy](#api-hierarchy)
+  - [Programming in Tensorflow](#programming-in-tensorflow)
+    - [tf.eager](#tfeager)
+    - [Visualising a graph](#visualising-a-graph)
+    - [Tensor and Variable](#tensor-and-variable)
+        - [Tensor](#tensor)
+        - [Variable](#variable)
+    - [Tensorflow Python API](#tensorflow-python-api)
+      - [Debugging](#debugging)
+      - [Approach to most common error messages](#approach-to-most-common-error-messages)
+      - [Shape problems](#shape-problems)
+      - [Datatype errors](#datatype-errors)
+      - [Debugging full programs](#debugging-full-programs)
+- [Machine Learning with TF](#machine-learning-with-tf)
+  - [TF.estimator](#tfestimator)
+- [Using tf.estimator end to end](#using-tfestimator-end-to-end)
+- [Dataset API](#dataset-api)
+- [Distributed training](#distributed-training)
+      - [Note on shuffling](#note-on-shuffling)
+    - [Using tensorboard](#using-tensorboard)
+    - [Deploy - serving input functions](#deploy-serving-input-functions)
+
 ### TODO: 
 - clean this up, especially long code pieces 
 - standardize the title levels 
@@ -195,7 +219,7 @@ feature_column has lots of options
 
 The predict returns a generator,  to loop over predictions 
 
-# Using tf.estimator end to end 
+## Using tf.estimator end to end 
 
 ```
 ## Machine Learning using tf.estimator
@@ -267,7 +291,7 @@ print_rmse(model, df_valid)
 
 
 ```
-# Dataset API 
+## Dataset API 
 
 Used to feed data (which may not fit in memory) to the classifier for training 
 
@@ -285,7 +309,6 @@ You can also create other generators.
 Example of reading csvs: 
 
 ```
-
 
 def decode_line(row):
     # careful: cols here isn't a list of names, it is the actual data
