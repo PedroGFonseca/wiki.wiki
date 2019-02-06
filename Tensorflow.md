@@ -411,6 +411,7 @@ model.train(train_input_fn, steps=100)
 If you don’t delete the checkpoints directory, it will always start from there (which can cause some bugs, btw) 
 
 Native support for pandas example: 
+
 ```
 def pandas_train_input_fn(df, target):
     features = df.columns.pop(target)
@@ -423,7 +424,8 @@ def pandas_train_input_fn(df, target):
         queue_capacity=1000
     )
     return train_input
-```￼
+
+```
 
 #### Steps, Max_Steps and Epochs 
 When doing `model.train`, you can define the number of steps, or the max number of step (the later will be useful for warm starts). The epochs the number of times you use the entire data. If you define all 3 parameters I believe this will become over defined. 
