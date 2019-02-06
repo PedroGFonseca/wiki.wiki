@@ -51,7 +51,7 @@ You will probably live in the top two layers (and maybe Keras has made this char
 - Cloud Machine Learning Engine is hosted Tensorflow. 
 
 ## Programming in Tensorflow 
-- Lazy evaluation (to make the switch from Python to c++ easier)
+By default, tf uses lazy evaluation (to make the switch from Python to c++ easier)
 
 First you build the DAG 
 ```
@@ -81,23 +81,20 @@ with tf.Session() as sess:
        )
 ```
 
-You can also run in `tf.eager`, with eager mode. This executes operations imperatively. This can be useful for development, but not for production. 
-
 `z.eval()` is a shortcut, and is used instead of `sess.run()`
 
 For the most frequent operations you can just use (for instance) `a + b` instead of tf.add(a, b)
 
 ### tf.eager 
-For debugging / development eager mode is useful 
+
+You can also run in `tf.eager`, with eager mode. This executes operations imperatively. This can be useful for development, but not for production. 
 
 To switch modes, run `tfe.enable_eager_execution()
 
 Note: it may make more sense to work in eager, and then switch it off when you want to go to production.
 
+The following is an example using tf.eager. Notice how we don't need to chose the session or run it explicitly.
 ```
-#TODO: Write TensorFlow code to compute area of a 
-#  SET of triangles given by their side length
-
 def compute_area(sides):
   a = sides[:, 0]
   b = sides[:, 1]
@@ -129,7 +126,7 @@ with tf.Session() as sess:
     - datalab 
     - cloudshell 
 
-### Tensor and Variable 
+### Tensors and Variables 
 
 ##### Tensor
 You can create tensors by stacking constants, for instance 
@@ -157,17 +154,15 @@ y = x[:, 1]
 - Placeholders are the equivalent of inputs to functions, to avoid hardcoding amounts. 
 ```
 a = tf.placeholder('float', None)
-...
+# ... some other steps, and then eventually:
 with tf.Session() as session:
     session.run(b, feed_dict={a: [1, 2, 3]})
 ```
 
-### Tensorflow Python API 
-
-#### Debugging 
-- Try to isolate the method in question 
+### Debugging tensorflow
 
 #### Approach to most common error messages 
+- Try to isolate the method in question 
 - Try to fake the input data by hard-coding some input in another interpreter 
 - add a bunch of print statements 
 
@@ -208,24 +203,21 @@ Changing the log verbosity can sometimes help with debugging
 # Machine Learning with TF 
 
 ## TF.estimator 
-You don’t actually need to use the layers module anymore. Fun! 
 
-pre-made estimators have the same API, so you can just try a bunch of them
-
-I mean seriously, how cool is this?
+Pre-made estimators all have the same API. It actually looks a bit like scikit: 
 ￼![](https://i.imgur.com/PWYmNou.png)
 
 Feature column API packs data into the input vector. In this case the categorical will be one-hot-encoded. 
 feature_column has lots of options
 
-The predict returns a generator,  to loop over predictions 
+The predict method returns a generator, to loop over predictions 
 
 ## Using tf.estimator end to end 
 
-```
-## Machine Learning using tf.estimator
+Here will with create a program end to end, with some naive assumptions. 
 
-# df here is a pandas dataframe
+Getting the data from a single pandas dataframe: 
+```
 def make_input_fn(df, num_epochs, label):
     return tf.estimator.inputs.pandas_input_fn(
         x=df,
@@ -236,41 +228,45 @@ def make_input_fn(df, num_epochs, label):
         queue_capacity=1000,  # shuffle buffer size
         num_threads=1,
     )
-
-
+```
+Creating the feature columns 
+```
 def make_feature_cols(features):
     # assuming in this case we want everything numeric
     input_cols = [tf.feature_column.numeric_column(k) for k in features]
     return input_cols
-
-
+```
+Clearing the checkpoints (or the model will warm start from the last step) 
+```
 def clear_checkpoints(path):
     # given that we have checkpoints, we should be able to clear them easily
     shutil.rmtree(path, ignore_errors=True)
-
-
-# creating a model
+```
+Creating the actual model: 
+```
 model = tf.estimator.LinearRegressor(feature_columns=make_feature_cols('my_features'),
                                      model_dir='my_path')
-
-# training
+```
+Training
+```
 model.train(input_fn=make_input_fn(df_train,
                                    num_epochs=10,
                                    label='my_label'))
+```
 
-
-# evaluate
+Evaluating
+```
 def print_rmse(model, df):
     metrics = model.evaluate(input_fn=make_input_fn(make_input_fn(df,
                                                                   num_epochs=1,
                                                                   label='my_label')))
     print(np.sqrt(metrics['average_loss']))
+```
 
+Making predictions. Notice how it looks as if we are instantiating again, but are actually loading it from disk.
 
-# tensorflow,
+```
 import itertools
-# here we are loading the saved model.
-# Interesting that we kind of instanciate it again.
 model = tf.estimator.LinearRegressor(feature_columns = make_feature_cols('my_features'),
                                      path='my_path')
 
@@ -278,7 +274,9 @@ preds_iter = model.predict(input_fn = make_input_fn(df_valid, 1))
 
 preds = [pred['predictions'][0] for pred in list(itertools.islice(preds_iter, 5))]
 # wow that was ugly
-
+```
+More complex model (DNN)
+```
 # Now for a DNN
 clear_checkpoints('my_path') # <-- important!
 model = tf.estimator.DNNRegressor(hidden_units = [32, 8 ,2],
@@ -289,14 +287,11 @@ model.train(input_fn = make_input_fn(df_train,
                                      num_epochs=100))
 
 print_rmse(model, df_valid)
-
-
 ```
+
 ## Dataset API 
 
-Used to feed data (which may not fit in memory) to the classifier for training 
-
-Let's say that you have the dataset sharded into csvs
+Used to feed data (which may not fit in memory) to the classifier for training. Let's say that you have the dataset sharded into csvs for instance. 
 
 There are a number of Dataset classes: 
 - `df.data.Dataset`
@@ -307,18 +302,18 @@ There are a number of Dataset classes:
 These will be passed as `input_fn` for `tf.estimator.Estimator`
 You can also create other generators. 
 
-Example of reading csvs: 
+Let's go through a flow where we read some sharded csvs 
+_(note: their code style isn't great, so some things may be adapted)_ 
 
 ```
-
 def decode_line(row):
     # careful: cols here isn't a list of names, it is the actual data
     cols = tf.decode_csv(row,
                          record_defaults=[[0],
                                           ['house'],
                                           [0]])
-    # record_defaults: everyone treats this as if it makes sense ...
-    #   seems to be one example of type from the first row, but hard to tell
+    # record_defaults: not sure about this yet. 
+    # seems to be one example of type from the first row, but hard to tell
 
     features = {'sq_footage': cols[0],
                 'type': cols[1]}
@@ -326,20 +321,28 @@ def decode_line(row):
     label = cols[2]
 
     return features, label
+```
 
-# if only 1 csv:
+if only 1 csv:
+```
 dataset = tf.data.TextLineDataset('train_1.csv').map(decode_line)
-
-# if multiple csv files:
+```
+if multiple csv files:
+```
 dataset = tf.data.Dataset.list_files('train.csv-*').flat_map(tf.data.TextLineDataset).map(decode_line)
 # the -* will match the format , and get all the csv files
+```
 
+In either case, it is good practice to shuffle your files: 
+```
 dataset = dataset.shuffle(1000).repeat(15).batch(128)
 # shuffle --> size of the shuffle buffer
 # repeat  --> number of epochs
 # batch   --> batch size
+```
 
-
+Defining the input function (more on this again later) 
+```
 def input_fn():  # no input, dataset seems to be global
 
     # this is a bit of black magic, but seems to always be this way
@@ -348,12 +351,15 @@ def input_fn():  # no input, dataset seems to be global
 
     # always this way, these are tf.nodes, not datasets
     return features, label
-
-# assuming we had some sort of model defined:
+```
+We can now use this input function to train a model 
+```
 model.train(input_fn)
+```
 
-# Interesting note: you can also do preprocessing. Here is an example
-# note: not sure what this example actually does
+Interesting note: you can also do preprocessing. Here is an example.
+_note: not sure what this example actually does_
+```
 dataset = tf.data.TextLineDataset(filename)\
     .skip(num_header_lines)\
     .map(add_key)\
@@ -361,7 +367,6 @@ dataset = tf.data.TextLineDataset(filename)\
     .map(lambda f, l: preproc(f), l)\
     .filter(is_valid)\
     .cache()
-
 ```
 
 Structuring the inputs is a bit weirder: 
