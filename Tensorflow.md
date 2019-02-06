@@ -406,8 +406,9 @@ You specify the folder for saving:
 ```
 model = tf.estimator.LinearRegressor(featcols, './model_trained')
 model.train(train_input_fn, steps=100)
+```
 
-if you don’t delete the checkpoints directory, it will always start from there (which can cause some bugs, btw) 
+If you don’t delete the checkpoints directory, it will always start from there (which can cause some bugs, btw) 
 
 Native support for pandas example: 
 ```
