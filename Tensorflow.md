@@ -432,6 +432,15 @@ Train spec tells the estimator how to get training data (use Dataset API)
 ```
 train_spec = tf.estimator.TranSpec(input_fn=train_input_fn, max_steps=50000)
 ```
+Note: this can also be a lambda function, if train_input_fn takes params. Observe the following example:
+
+```
+train_spec = tf.estimator.TrainSpec(
+    input_fn=lambda: read_dataset('./taxi-train.csv',
+                                  mode=tf.estimator.ModeKeys.TRAIN),
+    max_steps=num_train_steps
+)
+```
 
 Eval spec controls evaluation
 ```
