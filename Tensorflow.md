@@ -21,6 +21,7 @@
      - [Note on shuffling](#note-on-shuffling)
   - [Using tensorboard](#using-tensorboard)
   - [Deploy - serving input functions](#deploy-serving-input-functions)
+  - [Note on flow](#note-on-flow)
 
 ### TODO: 
 - clean this up, especially long code pieces 
@@ -432,7 +433,7 @@ Train spec tells the estimator how to get training data (use Dataset API)
 ```
 train_spec = tf.estimator.TranSpec(input_fn=train_input_fn, max_steps=50000)
 ```
-Note: this can also be a lambda function, if train_input_fn takes params. Observe the following example:
+Note: this can also use a lambda function, if train_input_fn takes params. Observe the following example:
 
 ```
 train_spec = tf.estimator.TrainSpec(
@@ -548,4 +549,18 @@ def serving_input_fn():
 
 The json would be 
 `{"jpeg_bytes": {"b64"}}`
+
+
+## Note on flow 
+The steps are: 
+1. define your decode_csv function 
+1. define your read_csv function, that will have a `mode` argument to define train or test (note: this mode is not a string, it is a tf thing) 
+1. create features from input data (define types, etc)
+1. write the serving input function (makes placeholders for json, etc)
+1. define the train_spec and the eval_spec
+1. define your estimator 
+1. define estimator.train_and_evaluate (note: their nomenclature is terrible, this is also a method of the estimator) 
+1. setup monitoring with tensorboard 
+1. run training 
+1. shut down tensorboard (wow really...) 
 
