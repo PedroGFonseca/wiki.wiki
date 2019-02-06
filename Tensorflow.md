@@ -533,14 +533,15 @@ def serving_input_fn():
     return tf.estimator.export.ServingInputReceiver(features, json)
 ```
 
-Defining the exporter. Latest is the simpler version. 
+Defining the exporter. Latest is the simpler version.   
 `exp = tf.estimator.LatestExporter('pricing', serving_input_fn)`
 
-Now everything gets added to the eval epec
+Now everything gets added to the eval epec  
 `eval_sepc = tf.estimator.EvalSpec(exporters=exp, ...)`
+
 This will now create a numbered folder, which is the model. It has a saved_model.pb inside.
 
-To send requests to this, you can use the following command line command: 
+To send requests to this, you can use the following command line command:   
 `gcloud ml-engine predict --model <model_name> --json-instances data.json`
 
 An example request would be 
