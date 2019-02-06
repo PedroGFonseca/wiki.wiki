@@ -632,6 +632,7 @@ taxifare/trainer/task.py
 taxifare/trainer/model.py 
 ```
 
+### Testing that things work: 
 To test that this worked, use the following black magic: 
 ```
 export PYTHONPATH=${PYTHONPATH}: /somedir/taxifare
@@ -654,7 +655,7 @@ gcloud ml-engine local train \
     REST as before
 ```
 
-Actually running it: 
+#### Actually running it: 
 ```
 gcloud ml-engine jobs submit training $JOBNAME \
     --region=$REGION \
@@ -664,10 +665,44 @@ gcloud ml-engine jobs submit training $JOBNAME \
     REST as before 
 ```
 
-
+### Scale tiers: 
 Basic —> 1 machine 
 Standard —> cluster 
 basic_GPU —> GPUs 
 basic_TPU —> TPU
 
-When training, avoid multi-region, which is better for web serving 
+Caveat: When training, avoid multi-region, which is better for web serving 
+
+### Deploying for predictions 
+
+You get two endpoints: one fast one, and another for batch predictions. 
+
+Example of how setup a CMLE model resource, with a version: 
+```
+MODEL_NAME="taxifare"
+MODEL_VERSION="v1"   # <--- this allows you to switch models easily 
+MODEL_LOCATION="gs://${BUCKET}/taxifare/smallinput/taxi_trained/export/Servo/.../"
+
+gcloud ml-engine models create ${MODEL_NAME} --regions $REGION
+gcloud ml-engine versions create ${MODEL_VERSION} --model ${MODEL_NAME} --origin
+${MODEL_LOCATION} --runtime-version 1.4
+```
+
+Once running, it is serverless, and can be called in a way such as this: 
+
+```
+credentials = GoogleCredentials.get_application_default()
+api = discovery.build("m1", "v1", credentials=credentials)
+request_data = [
+    {"pickup_longitude": -73.3,
+     "pickup_latitude": 40.2,
+     "dropoff_longitude": -73.3,
+     "dropoff_latitude": 40.1,
+     "passenger_count": 2}
+]
+
+parent = "projects/%s/models/%s/versions/%s" % ("cloud-training-demos", "taxifare", "v1")
+
+response = api.projects().predict(body={"instances": request_data}, 
+                                  name=parent).execute()
+```
