@@ -551,7 +551,7 @@ An example request would be
     {"sq_footage": 1520, "prop_type": "house"}
 ]}
 ```
-To get predictions directly from a model stored on disk (without deploying): 
+To get predictions directly from a model stored on disk (without deploying):   
 `gcloud ml-engine local predict --model-dir <path to containing folder> --json-instances test_jsons.txt`, where the test_jsons.txt is a list of json objects in a file, one object per line. 
 
 Optional: more advanced example, where we are working on images, but want to send them over the web compressed: 
