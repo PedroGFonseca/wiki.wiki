@@ -254,9 +254,11 @@ model.train(input_fn=make_input_fn(df_train,
 Evaluating
 ```
 def print_rmse(model, df):
-    metrics = model.evaluate(input_fn=make_input_fn(make_input_fn(df,
-                                                                  num_epochs=1,
-                                                                  label='my_label')))
+    metrics = model.evaluate(input_fn=make_input_fn(
+                             df, 
+                             num_epochs=1, 
+                             label='my_label')
+                             )
     print(np.sqrt(metrics['average_loss']))
 ```
 
