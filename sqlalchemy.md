@@ -1,5 +1,6 @@
-# Context
+# sqlalchemy
 
+## Context 
 ### Based on 
 - [medium tutorial](https://medium.com/hacking-datascience/sqlalchemy-python-tutorial-abcc2ec77b57)
 - [SO answer about creating new DB](https://stackoverflow.com/questions/6506578/how-to-create-a-new-database-using-sqlalchemy)
@@ -37,7 +38,7 @@ from sqlalchemy.ext.declarative import declarative_base
 import pandas as pd
 ```
 
-## Creating or connecting to a database
+### Creating or connecting to a database
 Check if the database exists, and if it does not, create it
 
 ```
@@ -52,7 +53,7 @@ print(database_exists(engine.url))
 connection = engine.connect()
 ```  
 
-## Declaring a mapping and creating the Tables
+### Declaring a mapping and creating the Tables
 You can think of these as the base for our "records"
 
 ```
@@ -90,7 +91,7 @@ Now that we've got students and schools, let's make some tables.
 Base.metadata.create_all(engine)
 ```
 
-## Creating an instance of a mapped class 
+### Creating an instance of a mapped class 
 
 ```
 my_school = School(
@@ -100,7 +101,7 @@ my_school = School(
 ```
 We didn't pass an id_, but that will be handled by sqlalchemy. 
 
-# Sessions 
+### Sessions 
 The ORM’s “handle” to the database is the Session. We will now setup a session, and bind it to our engine. 
 
 ```
@@ -112,4 +113,47 @@ Now we will actually instanciate the session itself:
 session = Session()
 ```
 Add our school to the session (not to the database just yet) 
-`session.add(my_school)`
+```
+session.add(my_school)
+```
+We can of course add multiple objects in one go: 
+
+```
+session.add_all([
+    School(name='St Rupert', year_built=1946),
+    School(name='Nursing school'),
+])
+
+session.add_all([
+    Student(name='Frank', age=12, height=1.65, is_vegetarian=False, school=1),
+    Student(name='Hannah', age=11, height=1.55, is_vegetarian=True, school=3),
+])
+
+```
+We will now actually change the database, by commiting, which will cause an INSERT statement. 
+```
+session.commit()
+```
+
+### Reading the existing info 
+```
+query = "SELECT * FROM Schools"
+pd.read_sql(query, engine.connect())
+
+query = """ 
+SELECT *
+FROM students
+JOIN schools 
+on students.school = schools.school_id
+"""
+pd.read_sql(query, engine.connect())
+```
+
+### Writing more data in from Pandas 
+
+```
+some_schools = pd.DataFrame([{'name':'St Francis', 'year_built':1925},
+                {'name':'Sta Marta', 'year_built':1905}])
+
+some_schools.to_sql(name='schools', con=connection, if_exists='append', index=False)
+```
