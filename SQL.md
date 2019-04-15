@@ -41,7 +41,7 @@ ADD COLUMN twitter_handle TEXT;
 ```
 UPDATE celebs 
 SET twitter_handle = '@taylorswift13' 
-WHERE id = 4;
+WHERE id = 4;  # if categorical, you need quotes, or it will assume you want a column
 ```
 
 ### deleting a table 
