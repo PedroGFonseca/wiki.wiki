@@ -1,5 +1,8 @@
-Extracting time based info with Pandas
+Most common pattern: 
+> Year-Month-Day Hour:Minute:Second  
+> `%Y-%m-%dT%H:%M:%S`
 
+Extracting time based info with Pandas
 ```
 new = pd.DataFrame()
 new['date'] = time_as_a_timestamp
