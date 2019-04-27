@@ -2,6 +2,9 @@ Most common pattern:
 > Year-Month-Day Hour:Minute:Second  
 > `%Y-%m-%dT%H:%M:%S`
 
+Extracting string from a timestamp: 
+> `my_timestamp.strftime()`
+
 Extracting time based info with Pandas
 ```
 new = pd.DataFrame()
