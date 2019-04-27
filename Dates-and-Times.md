@@ -1,0 +1,21 @@
+Extracting time based info with Pandas
+
+```
+new = pd.DataFrame()
+new['date'] = time_as_a_timestamp
+new['day'] = new['date'].dt.day
+new['month'] = new['date'].dt.month
+new['year'] = new['date'].dt.year
+new['hour'] = new['date'].dt.hour
+new['minute'] = new['date'].dt.minute
+new['second'] = new['date'].dt.second
+new['day of the week'] = new['date'].dt.weekday
+new['day of the week name'] = new['date'].dt.weekday_name
+new['quarter'] = new['date'].dt.quarter
+new['is it a leap year?'] = new['date'].dt.is_leap_year
+
+```
+
+Tranasforming to timestamp 
+> `dev_time = inferred_dates.astype(int)`
+
