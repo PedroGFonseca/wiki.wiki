@@ -3,8 +3,12 @@
 ### Dumping into json file 
 ```
 import json
-with open('result.json', 'w') as fp:
-    json.dump(sample, fp)
+with open(path, 'w') as fp:
+    json.dump(data, fp)
 ```
 
 ### Loading from json file
+```
+with open(path) as f:
+    d = json.load(f)
+```
