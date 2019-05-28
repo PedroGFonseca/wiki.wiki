@@ -1,4 +1,4 @@
-
+Toy dataset 
 ```
 import pandas as pd
 import numpy as np
@@ -19,3 +19,19 @@ def generate_data(corr=0.85, size=1000):
     'Observed': observed})
     return data
 ```
+
+ROC curve 
+```
+def plot_roc(data, label):
+    fpr, tpr, thresholds = roc_curve(data['Observed'], data['Predicted'])
+    plt.plot(fpr, tpr, label=label)
+
+    plt.xlim([-0.05, 1.05])
+    plt.ylim([-0.05, 1.05])
+    plt.xlabel('False Positive Rate')
+    plt.ylabel('True Positive Rate')
+    plt.title('Full population receiver operating characteristic (not what we see)')
+    plt.legend(loc="lower right")
+    
+```
+
