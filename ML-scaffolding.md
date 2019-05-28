@@ -22,8 +22,8 @@ def generate_data(corr=0.85, size=1000):
 
 ROC curve 
 ```
-def plot_roc(data, label):
-    fpr, tpr, thresholds = roc_curve(data['Observed'], data['Predicted'])
+def plot_roc(predicted, observed, label=False):
+    fpr, tpr, thresholds = roc_curve(observed, predicted)
     plt.plot(fpr, tpr, label=label)
 
     plt.xlim([-0.05, 1.05])
