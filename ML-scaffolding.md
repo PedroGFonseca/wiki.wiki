@@ -30,7 +30,7 @@ def plot_roc(data, label):
     plt.ylim([-0.05, 1.05])
     plt.xlabel('False Positive Rate')
     plt.ylabel('True Positive Rate')
-    plt.title('Full population receiver operating characteristic (not what we see)')
+    plt.title('ROC curve')
     plt.legend(loc="lower right")
     
 ```
