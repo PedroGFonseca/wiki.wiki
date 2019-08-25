@@ -20,15 +20,17 @@ Example: `pip install Jupiter && pip install pandas`
 
 
 ## Example docker file 
-####  use latest python runtime as base image 
-`FROM python:3.6.3-alpine3.6`
-####  set the working director to /app and copy current dir 
-`WORKDIR /app`
-`COPY . /app`
-####  install some libraries 
-`RUN -pip —no-cache-dir install numpy, pandas, seaborn, sklearn` 
-####  Create a mountpoint (I think this is for data to persist) 
-`VOLUME /app`
+```
+# use latest python runtime as base image 
+FROM python:3.6.3-alpine3.6
+#  set the working director to /app and copy current dir 
+WORKDIR /app
+COPY . /app
+#  install some libraries 
+RUN -pip —no-cache-dir install numpy, pandas, seaborn, sklearn
+#  Create a mountpoint (I think this is for data to persist) 
+VOLUME /app
+```
 ####  run when container launches 
 `CMD [“python”, “hello_world.py”]`
 
