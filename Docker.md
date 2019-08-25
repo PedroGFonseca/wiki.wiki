@@ -82,6 +82,12 @@ Note: host port, container port
 
 Then build and run :) 
 
+# Debugging 
+It would seem that for Python 3.7 this may be needed: 
+```
+RUN apk update
+RUN apk add make automake gcc g++ subversion python3-dev
+```
 
 Get the [community edition for Mac](https://store.docker.com/editions/community/docker-ce-desktop-mac)
 (wow this is way worse than I expected) 
