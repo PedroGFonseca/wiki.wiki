@@ -101,6 +101,10 @@ sudo apt install docker-ce
 #### failed to dial gRPC: cannot connect to the Docker daemon. Is 'docker daemon' running on this host?
 Answer: just run it in sudo 
 
+#### Python failed with code 1
+May just be lack of memory, try a bigger machine 
+
+# Installing on the mac 
 Get the [community edition for Mac](https://store.docker.com/editions/community/docker-ce-desktop-mac)
 (wow this is way worse than I expected) 
 
