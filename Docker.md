@@ -88,6 +88,16 @@ It would seem that for Python 3.7 this may be needed:
 RUN apk update
 RUN apk add make automake gcc g++ subversion python3-dev
 ```
+
+#### Installing on Google Compute Engine 
+```
+sudo apt install apt-transport-https ca-certificates curl software-properties-common
+curl -fsSL https://download.docker.com/linux/ubuntu/gpg | sudo apt-key add -
+sudo add-apt-repository "deb [arch=amd64] https://download.docker.com/linux/ubuntu bionic test"
+sudo apt update
+sudo apt install docker-ce
+```
+
 #### failed to dial gRPC: cannot connect to the Docker daemon. Is 'docker daemon' running on this host?
 Answer: just run it in sudo 
 
