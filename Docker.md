@@ -47,10 +47,10 @@ CMD python3 hello_world.py
 `docker run hello-world` 
 
 #### get all the running containers 
-`docker -ps` 
+`docker ps` 
 
 #### get all containers 
-`docker -ps -a `
+`docker ps -a `
 
 #### we can start the image by using the container’s name 
 the ia is interactive, connecting to stdout 
