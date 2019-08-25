@@ -1,4 +1,5 @@
-### Transferring files 
+### connecting to instance 
+Go the instance page, scroll to the bottom, and find the ssh command
 
 ### Transferring files 
 Transfer files from local machine to instance:   
