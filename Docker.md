@@ -8,7 +8,7 @@
 #### Common docker file commands 
 - `FROM` - sets base image (can be repo name from docker hub) 
 - `LABEL` adds metadata to image (eg maintainer="my name", seems optional)
-- `WORKDIR` sets working directly 
+- `WORKDIR` sets working directly (think of this as a mkdir) 
 - `COPY` copies files and directories into an image 
 
 #### Run executes shell commands in a new layer 
