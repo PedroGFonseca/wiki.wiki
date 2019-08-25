@@ -16,7 +16,7 @@ You should run these together to avoid creating more layers
 Example: `pip install Jupiter && pip install pandas` 
 
 #### CMD determine what happens at runtime. Example:
-`CMD [“python”, ‘hello-world.py”]`
+`CMD [“python3 hello-world.py”]`
 
 
 ## Example docker file 
