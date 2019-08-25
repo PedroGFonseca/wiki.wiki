@@ -88,6 +88,8 @@ It would seem that for Python 3.7 this may be needed:
 RUN apk update
 RUN apk add make automake gcc g++ subversion python3-dev
 ```
+#### failed to dial gRPC: cannot connect to the Docker daemon. Is 'docker daemon' running on this host?
+Answer: just run it in sudo 
 
 Get the [community edition for Mac](https://store.docker.com/editions/community/docker-ce-desktop-mac)
 (wow this is way worse than I expected) 
