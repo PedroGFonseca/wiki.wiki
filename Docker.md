@@ -61,7 +61,7 @@ the ia is interactive, connecting to stdout
 - Data disappears when we delete the continuer 
 - `docker -cp` is used to copy files in and out of containers 
 - You can also mount volume insidede the container (preferred) 
-    - Mount a local folder inside the container, will persist!  
+- Mount a local folder inside the container, will persist!  
 `docker run -v /full/local/path:/mounted_dir` 
 
 Connect to the outside world using port forwarding: 
