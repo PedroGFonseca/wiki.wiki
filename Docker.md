@@ -30,10 +30,9 @@ COPY . /app
 RUN -pip —no-cache-dir install numpy, pandas, seaborn, sklearn
 #  Create a mountpoint (I think this is for data to persist) 
 VOLUME /app
+#  run when container launches 
+CMD [“python”, “hello_world.py”]
 ```
-####  run when container launches 
-`CMD [“python”, “hello_world.py”]`
-
 
 #### lets say we want to mount the data folder (from local machine) path_to_folder/data_folder/
 `docker run -v path_to_folder/data_folder:/app docker_image_name`
