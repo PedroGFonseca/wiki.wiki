@@ -73,6 +73,9 @@ Note: host port, container port
 
 #### To kill a running container, use 
 `KILL` 
+#### To kill all running containers: 
+`docker rm $(docker ps -aq)`
+
 
 ## Upload to docker hub 
 `docker login`
