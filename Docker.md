@@ -16,7 +16,7 @@ You should run these together to avoid creating more layers
 Example: `pip install Jupiter && pip install pandas` 
 
 #### CMD determine what happens at runtime. Example:
-`CMD python3 hello-world.py”`
+`CMD python3 my_script.py”`
 
 
 ## Example docker file 
@@ -31,20 +31,20 @@ RUN -pip —no-cache-dir install numpy, pandas, seaborn, sklearn
 #  Create a mountpoint (I think this is for data to persist) 
 VOLUME /app
 #  run when container launches 
-CMD python3 hello_world.py
+CMD python3 my_script.py
 ```
 
 #### lets say we want to mount the data folder (from local machine) path_to_folder/data_folder/
 `docker run -v path_to_folder/data_folder:/app docker_image_name`
 
-#### build docker file, name the image “hello-world”, and the docker file is in the current directory 
-`docker build -t hello-world . `
+#### build docker file, name the image “my-app”, and the docker file is in the current directory 
+`docker build -t my-app . `
 
 #### list current images 
 `docker images` 
 
 #### we can now run 
-`docker run hello-world` 
+`docker run my-app` 
 
 #### get all the running containers 
 `docker ps` 
