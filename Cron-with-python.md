@@ -7,4 +7,7 @@ job1.minute.every(2)
 cron.write()
 ```
 
+It would seem that for Cron to produce decent outputs, you need to install the following:
+> `sudo apt-get install postfix`
+
 Note: don't use this with docker, it's a bit of a mess 
