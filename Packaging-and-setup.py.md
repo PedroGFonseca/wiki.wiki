@@ -35,6 +35,7 @@ setup(
         'doggycode',
         'otherthings'
     ]
+    test_requirements = ['pytest']
 )
 ```
 
