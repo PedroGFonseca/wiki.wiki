@@ -20,7 +20,7 @@ setup(
 )
 ``` 
 
-If you have a bit better structure:
+### If you have a bit better structure:
 ```
 from setuptools import setup 
 
@@ -38,7 +38,7 @@ setup(
 )
 ```
 
-If you want to have a long description on Pypi: 
+### If you want to have a long description on Pypi: 
 
 ```
 from setuptools import setup 
@@ -66,6 +66,9 @@ setup(
 )
 ```
 
-Contributing to Pypi: 
+### Contributing to Pypi: 
 `python setup.py register`  # just claims the space
 `python setup.py upload` # actually uploads 
+`python setup.py --sign upload` # sign code and upload 
+
+ 
