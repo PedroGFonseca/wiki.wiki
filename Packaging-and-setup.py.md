@@ -30,7 +30,7 @@ setup(
     description='all the hypers!',
     author='Johnny',
     author_email='johny@begood.com',
-    packages=['hypercode'],
+    packages=['hypercode'],  # <-- not path
     install_requires=[
         'doggycode',
         'otherthings'
@@ -38,3 +38,34 @@ setup(
 )
 ```
 
+If you want to have a long description on Pypi: 
+
+```
+from setuptools import setup 
+
+with open("README") as f:
+    long_description=f.read()
+
+setup(
+    name='hypercode',
+    version='1.0',
+    description='all the hypers!',
+    long_description=long_description,   # <-- new bit!
+    author='Johnny',
+    author_email='johny@begood.com',
+    packages=['hypercode'],  
+    install_requires=[
+        'doggycode',
+        'otherthings'
+    ]
+    classifiers=[
+    'Development Status :: '4 - beta',
+    'License :: OSI Approved :: MIT license',
+    'Operating System :: BeOS'
+    ]
+)
+```
+
+Contributing to Pypi: 
+`python setup.py register`  # just claims the space
+`python setup.py upload` # actually uploads 
