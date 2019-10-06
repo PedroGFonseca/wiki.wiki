@@ -9,7 +9,7 @@
 #### Install vs develop: 
 `python setup.py develop` is a fast way to "install" by creating symlinks. 
 
-## Setup.py for producing code 
+## Setup.py basics 
 The super basic version is this (system complains a bit): 
 ```
 from setuptools import setup
