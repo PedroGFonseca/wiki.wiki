@@ -38,6 +38,16 @@ setup(
     test_requirements = ['pytest']
 )
 ```
+### Alternative if you don't want to deal with finding packages 
+
+from setuptools import setup, find_packages
+
+```
+setup(name='foo',
+      version='1.0',
+      packages=find_packages(),
+      )
+```
 
 ### If you want to have a long description on Pypi: 
 
