@@ -77,6 +77,9 @@ setup(
 )
 ```
 
+# Important! 
+- when installing, install via `pip3 install .` inside the package. No clue why it fails otherwise.
+
 ### Contributing to Pypi: 
 `python setup.py register`  # just claims the space
 `python setup.py upload` # actually uploads 
