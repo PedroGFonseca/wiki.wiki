@@ -7,6 +7,9 @@ job1.minute.every(2)
 cron.write()
 ```
 
+To edit cronjobs, do this: 
+`crontab -e`
+
 It would seem that for Cron to produce decent outputs, you need to install the following:
 > `sudo apt-get install postfix`
 
