@@ -183,5 +183,20 @@ driver.close()
 ```
 
 ### Finding and clicking a button 
-
+```
 driver.find_element_by_css_selector(css_selector).click()
+```
+
+### Working example of selenium 
+```
+# Testing to see if it runs
+from selenium import webdriver
+
+opts = webdriver.FirefoxOptions()
+opts.headless = True
+browser = webdriver.Firefox(options=opts)
+browser.get(url)
+html_source = browser.page_source
+browser.quit()
+soup = BeautifulSoup(html_source, 'html.parser')
+```
