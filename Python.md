@@ -1,3 +1,10 @@
+## Paths in jupyter (for importing) 
+```
+module_path = '/Users/pedrofonseca/PycharmProjects/rawsauce/rawsauce/'
+if module_path not in sys.path:
+    sys.path.append(module_path)
+```
+
 ## Json
 
 ### Dumping into json file 
