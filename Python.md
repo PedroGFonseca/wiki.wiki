@@ -1,9 +1,4 @@
-## Paths in jupyter (for importing) 
-```
-module_path = '/Users/pedrofonseca/PycharmProjects/rawsauce/rawsauce/'
-if module_path not in sys.path:
-    sys.path.append(module_path)
-```
+_Note: for jupyter stuff go to the [Jupyter section](https://github.com/PedroGFonseca/wiki/wiki/Jupyter)_
 
 ## Json
 
