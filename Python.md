@@ -15,21 +15,21 @@ with open(path) as f:
     d = json.load(f)
 ```
 
-Installing in dev mode: 
-```
- pip install -e . 
-```
-
 ## Definitions (informal): 
 - Package: "folder or directory" that contains a __init__.py file. 
 - Module: "file that has a .py extension"
 - Distribution: how a package relates to others 
 
 ## Installing packages 
-`python setup.py install` or `pip install <package location>` 
+~`python setup.py install`~ or `pip3 install <package location>` 
 
 #### Install vs develop: 
-`python setup.py develop` is a fast way to "install" by creating symlinks. 
+~`python setup.py develop` is a fast way to "install" by creating symlinks.~
+
+Installing in dev mode: 
+```
+ pip3 install -e . 
+```
 
 ## Setup.py basics 
 The super basic version is this (system complains a bit): 
