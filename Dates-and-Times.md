@@ -2,6 +2,13 @@ Most common pattern:
 > Year-Month-Day Hour:Minute:Second  
 > `%Y-%m-%dT%H:%M:%S`
 
+Extracting a timestamp from a string
+```
+from datetime import datetime 
+date = '2020-01-19'
+datetime.strptime(date, '%Y-%m-%d')
+```
+
 Extracting string from a timestamp: 
 > `my_timestamp.strftime()`
 
