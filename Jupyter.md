@@ -1,4 +1,8 @@
-## Relative imports from anywhere on the code base: 
+## Relative imports from anywhere on the code base:
+
+Note: 
+- The path is as appears if you pwd, not with the ~
+ 
 ```
 module_path = '/my/absolute/path'  # must have an empty __init__.py file
 if module_path not in sys.path:
