@@ -1,7 +1,8 @@
 ## Relative imports from anywhere on the code base:
 
 Note: 
-- The path is as appears if you pwd, not with the ~
+- The path is as appears if you pwd
+- If using pycharm it's probably something like `/Users/<username>/PycharmProjects/<project name>`
  
 ```
 module_path = '/my/absolute/path'  # must have an empty __init__.py file
