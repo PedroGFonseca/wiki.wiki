@@ -1,5 +1,5 @@
+## Correlation matrix with lower triangular only, red into blue (color blind friendly)
 ```
-# just getting the correlation matrix again 
 cor_mat = data.corr()
 
 # Bit of crazy numpy. We are getting the triangular matrix 
