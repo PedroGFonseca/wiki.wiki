@@ -18,3 +18,18 @@ sns.heatmap(cor_mat_lower,
             cmap='RdBu_r'); # <-- use a "red into blue, reversed" colormap 
 
 ```
+
+Adding grey lines and rotating x ticks 
+
+```
+plt.figure(figsize = (14, 14)) # <-- just sets the figure size 
+
+sns.heatmap(higher_corrs, 
+            annot=True,     # <-- write the numbers on the squares
+            cmap='RdBu_r',
+            linewidths=1, 
+           linecolor='#ededed')
+
+plt.xticks(rotation=75) 
+plt.show()
+```
