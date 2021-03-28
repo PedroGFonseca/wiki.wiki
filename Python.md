@@ -1,5 +1,12 @@
 _Note: for jupyter stuff go to the [Jupyter section](https://github.com/PedroGFonseca/wiki/wiki/Jupyter)_
 
+## Basic text 
+
+```
+with open('readme.txt') as f:
+    lines = f.readlines()
+```
+
 ## Json
 
 ### Dumping into json file 
