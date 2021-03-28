@@ -1,10 +1,11 @@
 ## Correlation matrix with lower triangular only, red into blue (color blind friendly)
 ```
+import numpy as np 
+import seaborn as sns 
+from matplotlib import pyplot as plt 
+
 cor_mat = data.corr()
 
-# Bit of crazy numpy. We are getting the triangular matrix 
-# the same size as our correlation matrix, with just Trues and 
-# Falses, to then use in a mask. (you can just copy paste this though) 
 lower_triangle_mask = np.triu(np.ones(cor_mat.shape)).astype(np.bool)
 
 # Now mask the correlation matrix, keeping only the lower triangle 
