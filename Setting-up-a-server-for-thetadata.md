@@ -22,11 +22,16 @@ sudo gdebi chrome-remote-desktop_current_amd64.deb && \
 sudo apt-get -y install python3-pip && \
 wget -O- https://apt.corretto.aws/corretto.key | sudo apt-key add - && \
 sudo add-apt-repository 'deb https://apt.corretto.aws stable main' && \
-sudo apt-get update && \
-sudo apt-get install -y java-11-amazon-corretto-jdk && \
+sudo apt-get update && \ 
+sudo apt-get install -y java-18-amazon-corretto-jdk && \
 pip3 install pandas && \
 pip3 install jupyterlab && \
-wget -O- https://www.dropbox.com/s/nhre458ha5c7jd5/ThetaTerminal.jar?dl=1 && \
-sudo java -jar "Theta Terminal.jar"  2>&1 | tee terminal_output.txt && \
+wget https://www.dropbox.com/s/nhre458ha5c7jd5/ThetaTerminal.jar && \
+echo -n "Enter email: " && \
+read email && \
+echo -n "Enter password: " && \
+read password && \
+sudo java -jar "ThetaTerminal.jar" email password 2>&1 | tee terminal_output.txt && \
 jupyter lab --ip 0.0.0.0 --port 8888 --no-browser
 ```
+
