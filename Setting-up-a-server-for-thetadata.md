@@ -25,6 +25,7 @@ sudo add-apt-repository 'deb https://apt.corretto.aws stable main' && \
 sudo apt-get update && \ 
 sudo apt-get install -y java-18-amazon-corretto-jdk && \
 pip3 install pandas && \
+pip3 install matplotlib && \
 pip3 install jupyterlab && \
 wget https://www.dropbox.com/s/nhre458ha5c7jd5/ThetaTerminal.jar && \
 echo -n "Enter email: " && \
