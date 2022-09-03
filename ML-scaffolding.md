@@ -1,4 +1,11 @@
-Toy dataset 
+### Pretty trees: 
+```
+from matplotlib.pylab import rcParams
+rcParams['figure.figsize'] = 80, 20
+tree.plot_tree(dt, filled=True, feature_names=X.columns, class_names=['False', 'True'], proportion=True);
+```
+
+### Toy dataset 
 ```
 import pandas as pd
 import numpy as np
@@ -20,7 +27,7 @@ def generate_data(corr=0.85, size=1000):
     return data
 ```
 
-ROC curve 
+### ROC curve 
 ```
 def plot_roc(predicted, observed, label=False):
     fpr, tpr, thresholds = roc_curve(observed, predicted)
