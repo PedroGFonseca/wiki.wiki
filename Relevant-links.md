@@ -1,1 +1,0 @@
-[SQL commands by codecademy](https://www.codecademy.com/articles/sql-commands)
