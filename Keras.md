@@ -1,6 +1,9 @@
 # Basic model  
 
 ```
+from tensorflow import keras
+from tensorflow.keras import layers, Model
+
 def reshape_for_timeseries(df):
     return df.to_numpy().reshape(df.shape[0], 1, df.shape[1])
 
