@@ -102,15 +102,16 @@ import keras_tuner
 import time
 from tensorflow.keras.callbacks import TensorBoard
 
+# checks for convergence and stops training 
 early_stopping_callback = tf.keras.callbacks.EarlyStopping(monitor='loss', patience=2)
 
 LOG_DIR = f"{int(time.time())}"
 tensorboard = TensorBoard(log_dir=LOG_DIR)
 
+# there are of course other more advanced searches 
 tuner = RandomSearch(
     make_model,
     objective=keras_tuner.Objective('val_auc', 'max'),
-
     max_trials=30,  # how many variations on model?
     executions_per_trial=2,  # how many trials per variation? (same model could perform differently)
     directory=LOG_DIR)
@@ -122,4 +123,6 @@ tuner.search(x=[X_train_ts, X_train_non_ts],
              callbacks=[keras.callbacks.TensorBoard("/tmp/tb_logs"), 
                         early_stopping_callback],
              validation_data=([X_test_ts, X_test_non_ts], y_test))
+
+tuner.save()  # saves pickle of this object to disk! 
 ```
