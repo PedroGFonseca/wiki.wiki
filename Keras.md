@@ -3,6 +3,7 @@
 ```
 from tensorflow import keras
 from tensorflow.keras import layers, Model
+import tensorflow as tf
 
 def reshape_for_timeseries(df):
     return df.to_numpy().reshape(df.shape[0], 1, df.shape[1])
@@ -22,6 +23,30 @@ x = layers.Dense(10, activation="relu")(x)
 output = layers.Dense(1, activation='sigmoid', name='output')(x)
 
 model = Model(inputs=inputs, outputs=output)
+
+def compile_model(model, initial_learning_rate=1e-3, decay_steps=10000, decay_rate=0.9, patience=2):
+    
+    lr_schedule = tf.keras.optimizers.schedules.ExponentialDecay(
+        initial_learning_rate=initial_learning_rate,
+        decay_steps=decay_steps,
+        decay_rate=decay_rate)
+
+    model.compile(
+        optimizer=tf.keras.optimizers.Adam(learning_rate=lr_schedule),
+        loss='binary_crossentropy',
+        metrics=['AUC']  # I think if you don't pass this the Random Search fails 
+    )
+
+    return model 
+
+model = compile_model(model)
+
+history = model.fit(x=X_train_expanded, 
+                    y=y, 
+                    epochs=10,
+                    # validation_data=(X_test_expanded, y_test), 
+                    #callbacks=[callback]
+                   )
 ```
 
 ## Basic model (2d) 
