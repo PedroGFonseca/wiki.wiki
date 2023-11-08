@@ -57,7 +57,8 @@ sh = gc.create('name_of_spreadsheet')
 #5. Open our new sheet and add some data.
 worksheet = gc.open('name_of_spreadsheet').sheet1
 
-worksheet.update('A1', df.values.tolist())
+# write, while doing an appropriate fillna (in this case empty string)
+worksheet.update('A1', df.fillna('').values.tolist())
 ```
 
 # Alternative - Pygsheets (Google Sheets Python API)
