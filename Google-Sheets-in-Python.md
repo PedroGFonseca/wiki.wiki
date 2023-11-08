@@ -42,35 +42,36 @@ def get_sheet(sheet_name):
 ## Writing 
 
 ```
-# 1. Authorizing google colab
-auth.authenticate_user()
+def write(df, name):
+  # 1. Authorizing google colab
+  auth.authenticate_user()
 
-# 2. credentials for google sheets
-creds, _ = default()
+  # 2. credentials for google sheets
+  creds, _ = default()
 
-# 3. authotizing the connection
-gc = gspread.authorize(creds)
+  # 3. authotizing the connection
+  gc = gspread.authorize(creds)
 
-#4. Creating New Spreadsheet
-sh = gc.create('name_of_spreadsheet')
+  #4. Creating New Spreadsheet
+  sh = gc.create(name)
 
-#5. Open our new sheet and add some data.
-worksheet = gc.open('name_of_spreadsheet').sheet1
+  #5. Open our new sheet and add some data.
+  worksheet = gc.open(name).sheet1
 
-#6 reset index to avoid losing them in the values conversion 
-to_write = df.reset_index()
+  #6 reset index to avoid losing them in the values conversion
+  to_write = df.reset_index()
 
-#7 now the hacky bit. Get the columns into a dataframe 
-columns = pd.DataFrame(to_write.columns)
+  #7 now the hacky bit. Get the columns into a dataframe
+  columns = pd.DataFrame(to_write.columns)
 
-#8 reset the col names (this is the 0, 1, 2... that will be ignored in the write)
-to_write.columns = range(to_write.columns.size)
+  #8 reset the col names (this is the 0, 1, 2... that will be ignored in the write)
+  to_write.columns = range(to_write.columns.size)
 
-#9 now transpose, contacatenate, and transpose again (lol)
-to_write = pd.concat([columns, to_write.T], axis=1).T
+  #9 now transpose, contacatenate, and transpose again (lol)
+  to_write = pd.concat([columns, to_write.T], axis=1).T
 
-#10 write, while doing an appropriate fillna (in this case empty string)
-worksheet.update('A1', to_write.fillna('').values.tolist())
+  #10 write, while doing an appropriate fillna (in this case empty string)
+  worksheet.update('A1', to_write.fillna('').values.tolist())
 ```
 
 # Alternative - Pygsheets (Google Sheets Python API)
