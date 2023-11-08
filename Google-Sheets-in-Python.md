@@ -57,8 +57,20 @@ sh = gc.create('name_of_spreadsheet')
 #5. Open our new sheet and add some data.
 worksheet = gc.open('name_of_spreadsheet').sheet1
 
-# write, while doing an appropriate fillna (in this case empty string)
-worksheet.update('A1', df.fillna('').values.tolist())
+#6 reset index to avoid losing them in the values conversion 
+to_write = df.reset_index()
+
+#7 now the hacky bit. Get the columns into a dataframe 
+columns = pd.DataFrame(to_write.columns)
+
+#8 reset the col names (this is the 0, 1, 2... that will be ignored in the write)
+to_write.columns = range(to_write.columns.size)
+
+#9 now transpose, contacatenate, and transpose again (lol)
+to_write = pd.concat([columns, to_write.T], axis=1).T
+
+#10 write, while doing an appropriate fillna (in this case empty string)
+worksheet.update('A1', to_write.fillna('').values.tolist())
 ```
 
 # Alternative - Pygsheets (Google Sheets Python API)
