@@ -1,3 +1,66 @@
+# gpsread
+
+## Setup
+from google.colab import drive
+import pandas as pd
+from google.colab import auth
+from google.auth import default
+import gspread
+
+auth.authenticate_user()
+
+# reading
+
+```
+def get_sheet(sheet_name):
+
+  # 1. Authorizing google colab
+  auth.authenticate_user()
+
+  # 2. credentials for google sheets
+  creds, _ = default()
+
+  # 3. authotizing the connection
+  gc = gspread.authorize(creds)
+
+  #4. Connecting
+  worksheet = gc.open(sheet_name).sheet1
+
+  #5. Exporting data to get_all_values gives a list of rows.
+  rows = worksheet.get_all_values()
+
+  # 6. Using pandas to convert to a DataFrame and render.
+  df = pd.DataFrame.from_records(rows)
+
+  # 7 make the first row the columns 
+  df.columns = df.iloc[0]
+  df = df.drop(0)
+
+  return df
+```
+
+## Writing 
+
+```
+# 1. Authorizing google colab
+auth.authenticate_user()
+
+# 2. credentials for google sheets
+creds, _ = default()
+
+# 3. authotizing the connection
+gc = gspread.authorize(creds)
+
+#4. Creating New Spreadsheet
+sh = gc.create('name_of_spreadsheet')
+
+#5. Open our new sheet and add some data.
+worksheet = gc.open('name_of_spreadsheet').sheet1
+
+worksheet.update('A1', df.values.tolist())
+```
+
+# Alternative - Pygsheets (Google Sheets Python API)
 ## Installing 
 `pip3 install pygsheets`
 
