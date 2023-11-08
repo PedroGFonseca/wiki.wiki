@@ -55,7 +55,7 @@ def write(df, name):
   #4 and 5. Open our new sheet and add some data. If it does not exist, create it 
   try: 
     worksheet = gc.open(name).sheet1
-    print('Warning, spreadsheet exists, may cause overwrite) 
+    print('Warning, spreadsheet exists, may cause overwrite') 
 
   except: 
     print('creating new spreadsheet')
