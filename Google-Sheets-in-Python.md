@@ -52,11 +52,15 @@ def write(df, name):
   # 3. authotizing the connection
   gc = gspread.authorize(creds)
 
-  #4. Creating New Spreadsheet
-  sh = gc.create(name)
+  #4 and 5. Open our new sheet and add some data. If it does not exist, create it 
+  try: 
+    worksheet = gc.open(name).sheet1
+    print('Warning, spreadsheet exists, may cause overwrite) 
 
-  #5. Open our new sheet and add some data.
-  worksheet = gc.open(name).sheet1
+  except: 
+    print('creating new spreadsheet')
+    sh = gc.create(name)
+    worksheet = gc.open(name).sheet1
 
   #6 reset index to avoid losing them in the values conversion
   to_write = df.reset_index()
